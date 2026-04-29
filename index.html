@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sleep-Brain Connection: Glymphatic Drainage, RBD, and Parkinson's</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#1E3A8A',
+                            teal: '#14B8A6',
+                            orange: '#F97316',
+                            yellow: '#EAB308',
+                            light: '#F8FAFC',
+                            blue: '#0EA5E9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E3A8A;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+
+        .flow-box {
+            display: block;
+            background-color: #14B8A6;
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            font-weight: 600;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .flow-arrow {
+            font-size: 2rem;
+            color: #F97316;
+            line-height: 1;
+            margin: 0.5rem 0;
+        }
+
+        @media (min-width: 768px) {
+            .flow-container {
+                flex-direction: row !important;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .flow-arrow {
+                transform: rotate(-90deg);
+                margin: 0 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <nav class="bg-brand-dark text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-tight">NeuroSleep Analytics</h1>
+            <div class="hidden md:flex space-x-6 text-sm font-semibold items-center">
+                <a href="#overview" class="hover:text-brand-teal transition-colors">Overview</a>
+                <a href="#glymphatic" class="hover:text-brand-teal transition-colors">Glymphatic Dynamics</a>
+                <a href="#phenoconversion" class="hover:text-brand-teal transition-colors">RBD Conversion</a>
+                <a href="#cycle" class="hover:text-brand-teal transition-colors">Pathological Loop</a>
+                <a href="#intervention" class="hover:text-brand-teal transition-colors">Intervention Outlook</a>
+                <span class="opacity-30">|</span>
+                <a href="possible_interventions.html" class="bg-brand-teal hover:bg-brand-orange transition-colors px-3 py-1 rounded-full">Treatment Pipeline →</a>
+                <a href="NCT07216066.html" class="hover:text-brand-teal transition-colors">Trial Spotlight</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <header class="text-center max-w-4xl mx-auto mt-8 mb-16" id="overview">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-brand-dark mb-6 leading-tight">Can Improving Glymphatic
+                Drainage Slow Parkinson's Progression in RBD?</h1>
+            <p class="text-lg text-gray-700 leading-relaxed">
+                Recent neurological research highlights a critical intersection between sleep disorders, brain waste
+                clearance, and neurodegeneration. REM Sleep Behavior Disorder (RBD) is recognized as a strong prodromal
+                marker for Parkinson's Disease (PD). This infographic explores the hypothesis that compromised
+                glymphatic system function during sleep accelerates the accumulation of neurotoxic alpha-synuclein, and
+                whether enhancing this drainage could theoretically slow disease progression.
+            </p>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div
+                class="bg-white rounded-xl shadow-lg p-8 border-t-4 border-brand-orange flex flex-col justify-center items-center text-center">
+                <div class="text-6xl font-extrabold text-brand-orange mb-4">~80%</div>
+                <h3 class="text-xl font-bold text-brand-dark mb-2">iRBD Conversion Rate</h3>
+                <p class="text-gray-600">
+                    Approximately 80% of patients diagnosed with idiopathic REM Sleep Behavior Disorder eventually
+                    develop a synucleinopathy, primarily Parkinson's Disease, within 10 to 15 years of symptom onset.
+                </p>
+            </div>
+            <div
+                class="bg-white rounded-xl shadow-lg p-8 border-t-4 border-brand-teal flex flex-col justify-center items-center text-center">
+                <div class="text-6xl font-extrabold text-brand-teal mb-4">10x</div>
+                <h3 class="text-xl font-bold text-brand-dark mb-2">Clearance Amplification</h3>
+                <p class="text-gray-600">
+                    The brain's glymphatic system, responsible for clearing toxic metabolic byproducts like
+                    alpha-synuclein and amyloid-beta, is up to 10 times more active during deep, slow-wave sleep
+                    compared to wakefulness.
+                </p>
+            </div>
+        </section>
+
+        <section id="glymphatic" class="bg-white rounded-xl shadow-lg p-8">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-brand-dark mb-4">Glymphatic Efficiency Across Sleep Stages</h2>
+                <p class="text-gray-700">
+                    The glymphatic system relies on the expansion and contraction of extracellular spaces driven by
+                    cerebrospinal fluid (CSF) flow. This physical flushing mechanism is highly dependent on sleep
+                    architecture. Patients with RBD often suffer from sleep fragmentation and reduced slow-wave sleep,
+                    critically impairing this natural neurological wash cycle. The chart below illustrates how clearance
+                    efficiency peaks dramatically during specific sleep phases.
+                </p>
+            </div>
+            <div class="chart-container">
+                <canvas id="glymphaticChart"></canvas>
+            </div>
+            <p class="text-sm text-gray-500 mt-4 text-center">
+                Visualization shows relative glymphatic clearance activity. Deep sleep (N3) facilitates maximum
+                extracellular space expansion.
+            </p>
+        </section>
+
+        <section id="phenoconversion" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="bg-white rounded-xl shadow-lg p-8 h-full">
+                <h2 class="text-2xl font-bold text-brand-dark mb-4">The Synucleinopathy Spectrum</h2>
+                <p class="text-gray-700 mb-4">
+                    Idiopathic RBD is rarely a standalone condition; it is currently understood as an early, prodromal
+                    phase of alpha-synuclein aggregation in the brainstem. Over time, this toxic protein spreads,
+                    leading to severe neurodegenerative conditions.
+                </p>
+                <p class="text-gray-700">
+                    The breakdown of clinical progression over a 15-year period highlights that Parkinson's Disease is
+                    the most common manifestation, followed by Dementia with Lewy Bodies (DLB). This emphasizes the
+                    critical window for potential early intervention.
+                </p>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-8 h-full flex flex-col justify-center">
+                <div class="chart-container">
+                    <canvas id="conversionChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="cycle" class="bg-brand-dark text-white rounded-xl shadow-lg p-8">
+            <div class="mb-8 md:text-center">
+                <h2 class="text-3xl font-bold mb-4">The Pathological Feedback Loop</h2>
+                <p class="text-brand-light opacity-90 max-w-3xl mx-auto">
+                    The core hypothesis linking RBD, glymphatic failure, and Parkinson's is a vicious cycle. RBD
+                    disrupts normal sleep patterns, which in turn stifles the brain's ability to clear the very proteins
+                    that cause the neurodegeneration driving the sleep disorder.
+                    <a href="pathological_loop_evidence.html" class="text-brand-teal font-semibold underline hover:text-white transition-colors">Review the supporting evidence.</a>
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center flow-container w-full py-8">
+                <div class="flow-box bg-brand-orange">1. REM Sleep Behavior Disorder (RBD)</div>
+                <div class="flow-arrow">&#8595;</div>
+                <a href="pathological_loop_evidence.html#stage-2" class="flow-box hover:bg-brand-blue transition-colors">2. Sleep Fragmentation & Loss of Deep Sleep</a>
+                <div class="flow-arrow">&#8595;</div>
+                <a href="pathological_loop_evidence.html#stage-3" class="flow-box hover:bg-brand-blue transition-colors">3. Impaired Glymphatic CSF Flow</a>
+                <div class="flow-arrow">&#8595;</div>
+                <a href="pathological_loop_evidence.html#stage-4" class="flow-box hover:bg-brand-blue transition-colors">4. Accumulation of Toxic Alpha-Synuclein</a>
+                <div class="flow-arrow">&#8595;</div>
+                <a href="pathological_loop_evidence.html#stage-5" class="flow-box bg-brand-yellow text-brand-dark hover:bg-brand-orange hover:text-white transition-colors">5. Progressive Neurodegeneration (PD)</a>
+            </div>
+            <div class="text-center">
+                <a href="pathological_loop_evidence.html" class="inline-flex items-center justify-center bg-white text-brand-dark hover:bg-brand-teal hover:text-white font-semibold px-5 py-3 rounded-lg transition-colors shadow-md">
+                    Review evidence for stages 2-5 &rarr;
+                </a>
+            </div>
+        </section>
+
+        <section id="intervention" class="bg-white rounded-xl shadow-lg p-8">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-brand-dark mb-4">Potential Impact of Glymphatic Intervention</h2>
+                <p class="text-gray-700">
+                    If the pathological loop holds true, interventions aimed at improving sleep architecture and
+                    directly enhancing glymphatic drainage during the prodromal RBD phase could fundamentally alter the
+                    disease trajectory. While restoring normal clearance may not reverse existing damage, clinical
+                    models suggest it has the profound potential to delay the onset of severe motor and cognitive
+                    Parkinsonian symptoms.
+                </p>
+            </div>
+            <div class="chart-container" style="max-width: 800px;">
+                <canvas id="trajectoryChart"></canvas>
+            </div>
+            <p class="text-sm text-gray-500 mt-4 text-center">
+                Theoretical model of alpha-synuclein accumulation. Enhancing glymphatic drainage shifts the curve,
+                potentially adding years of disease-free living before the clinical threshold for Parkinson's is
+                crossed.
+            </p>
+            <div class="mt-8 pt-6 border-t border-gray-200 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="possible_interventions.html"
+                    class="inline-flex items-center justify-center bg-brand-teal hover:bg-brand-dark text-white font-semibold px-6 py-3 rounded-lg transition-colors shadow-md">
+                    Explore the Treatment Pipeline &rarr;
+                </a>
+                <a href="NCT07216066.html"
+                    class="inline-flex items-center justify-center bg-white hover:bg-brand-light text-brand-dark border-2 border-brand-dark font-semibold px-6 py-3 rounded-lg transition-colors">
+                    Deep Dive: NCT07216066 (RNAi Trial)
+                </a>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-brand-dark mb-4 text-center">Related Pages in This Series</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="possible_interventions.html" class="block p-6 rounded-xl border-2 border-brand-teal hover:bg-brand-teal hover:text-white transition-colors group">
+                    <div class="text-xs font-bold uppercase tracking-wider text-brand-orange group-hover:text-white mb-2">Page 2 of 3</div>
+                    <h3 class="text-xl font-bold mb-2">The Therapeutic Pipeline</h3>
+                    <p class="text-sm opacity-80">Six emerging interventions: Melatonin, Carvedilol, Lateral Posture, Blarcamesine, ALN-SNCA RNAi, and Acoustic PTAS — with mechanism and efficacy data.</p>
+                </a>
+                <a href="NCT07216066.html" class="block p-6 rounded-xl border-2 border-brand-dark hover:bg-brand-dark hover:text-white transition-colors group">
+                    <div class="text-xs font-bold uppercase tracking-wider text-brand-orange group-hover:text-white mb-2">Page 3 of 3</div>
+                    <h3 class="text-xl font-bold mb-2">Trial Spotlight: NCT07216066</h3>
+                    <p class="text-sm opacity-80">Deep dive on ALN-SNCA, a Phase 1 RNA interference therapy designed to silence the SNCA gene at its source.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-brand-dark text-white py-8 text-center">
+                <p class="text-sm opacity-75 max-w-3xl mx-auto px-4">
+            Disclaimer: This site is for educational and informational purposes only. It is not medical advice and should not be used to diagnose, treat, prevent, or make medication or trial-participation decisions. Please consult a qualified clinician for personal medical guidance.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 justify-center text-sm">
+            <a href="index.html" class="text-brand-teal hover:text-white transition-colors">Overview</a>
+            <span class="opacity-50">·</span>
+            <a href="possible_interventions.html" class="text-brand-teal hover:text-white transition-colors">Treatment Pipeline</a>
+            <span class="opacity-50">·</span>
+            <a href="NCT07216066.html" class="text-brand-teal hover:text-white transition-colors">Trial Spotlight (NCT07216066)</a>
+        </div>
+    </footer>
+
+    <script>
+        const processLabels = (labels) => {
+            return labels.map(label => {
+                if (typeof label !== 'string' || label.length <= 16) return label;
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = words[0];
+                for (let i = 1; i < words.length; i++) {
+                    if (currentLine.length + 1 + words[i].length <= 16) {
+                        currentLine += ' ' + words[i];
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            });
+        };
+
+        const commonTooltip = {
+            callbacks: {
+                title: function (tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const ctxGlymphatic = document.getElementById('glymphaticChart').getContext('2d');
+        new Chart(ctxGlymphatic, {
+            type: 'bar',
+            data: {
+                labels: processLabels(['Wakefulness (Active)', 'Light Sleep (N1/N2)', 'Deep Sleep (SWS/N3)', 'REM Sleep (Dreaming)']),
+                datasets: [{
+                    label: 'Relative Clearance Efficiency (%)',
+                    data: [10, 40, 100, 25],
+                    backgroundColor: ['#0EA5E9', '#14B8A6', '#1E3A8A', '#F97316'],
+                    borderWidth: 0,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltip
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 110,
+                        title: { display: true, text: 'Clearance Efficiency (%)' }
+                    }
+                }
+            }
+        });
+
+        const ctxConversion = document.getElementById('conversionChart').getContext('2d');
+        new Chart(ctxConversion, {
+            type: 'doughnut',
+            data: {
+                labels: processLabels(['Parkinsons Disease (PD)', 'Dementia with Lewy Bodies (DLB)', 'Multiple System Atrophy (MSA)', 'No Conversion Observed Yet']),
+                datasets: [{
+                    data: [45, 25, 10, 20],
+                    backgroundColor: ['#1E3A8A', '#0EA5E9', '#14B8A6', '#EAB308'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: { position: 'right' },
+                    tooltip: commonTooltip
+                }
+            }
+        });
+
+        const ctxTrajectory = document.getElementById('trajectoryChart').getContext('2d');
+        new Chart(ctxTrajectory, {
+            type: 'line',
+            data: {
+                labels: ['Diagnosis (Year 0)', 'Year 5', 'Year 10', 'Year 15', 'Year 20'],
+                datasets: [
+                    {
+                        label: 'Untreated RBD Trajectory',
+                        data: [10, 35, 70, 95, 100],
+                        borderColor: '#F97316',
+                        backgroundColor: 'rgba(249, 115, 22, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'With Glymphatic Enhancement',
+                        data: [10, 25, 45, 60, 75],
+                        borderColor: '#14B8A6',
+                        backgroundColor: 'rgba(20, 184, 166, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Healthy Baseline',
+                        data: [5, 8, 12, 15, 18],
+                        borderColor: '#0EA5E9',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: commonTooltip,
+                    annotation: {
+                        annotations: {
+                            line1: {
+                                type: 'line',
+                                yMin: 80,
+                                yMax: 80,
+                                borderColor: 'rgb(255, 99, 132)',
+                                borderWidth: 2,
+                                borderDash: [2, 2],
+                                label: {
+                                    content: 'Clinical Parkinson\'s Threshold',
+                                    enabled: true,
+                                    position: 'end'
+                                }
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: { display: true, text: 'Alpha-Synuclein Accumulation Level' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interventional Pipeline: Glymphatic System & Parkinson's Disease</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                            light: '#F8FAFC'
+                        },
+                        accent: {
+                            teal: '#0D9488',
+                            emerald: '#059669',
+                            amber: '#D97706',
+                            rose: '#E11D48',
+                            indigo: '#4F46E5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F1F5F9;
+            color: #0F172A;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-clinical {
+            background-color: #DEF7EC;
+            color: #03543F;
+        }
+
+        .badge-phase2 {
+            background-color: #E0E7FF;
+            color: #3730A3;
+        }
+
+        .badge-phase1 {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+
+        .badge-concept {
+            background-color: #FCE8F3;
+            color: #9D174D;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-accent-teal selection:text-white">
+
+    <nav class="bg-primary-900 text-white sticky top-0 z-50 shadow-md border-b border-primary-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-lg font-extrabold tracking-tight hover:text-accent-teal transition-colors">&larr; NeuroSleep Analytics</a>
+            <div class="hidden md:flex space-x-5 text-sm font-semibold items-center">
+                <a href="index.html" class="hover:text-accent-teal transition-colors">Overview</a>
+                <span class="text-accent-teal">Treatment Pipeline</span>
+                <a href="NCT07216066.html" class="hover:text-accent-teal transition-colors">Trial Spotlight</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-primary-900 text-white pb-24 pt-12 px-4 sm:px-6 lg:px-8 shadow-inner">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1
+                class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-indigo-300">
+                The Glymphatic Therapeutic Pipeline
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                A comprehensive breakdown of emerging treatments designed to enhance brain fluid dynamics, clear
+                alpha-synuclein, and halt the progression of isolated REM Sleep Behavior Disorder (iRBD) into
+                Parkinson's Disease.
+            </p>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 space-y-12 pb-20">
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="glass-card rounded-2xl p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-6 text-primary-800 border-b-2 border-accent-teal inline-block pb-2">
+                    Therapeutic Modalities</h2>
+                <p class="text-slate-600 mb-6 text-sm">Distribution of current approaches aimed at modifying glymphatic
+                    function and synuclein accumulation.</p>
+                <div class="chart-container" style="height: 280px;">
+                    <canvas id="modalitiesChart"></canvas>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-6 text-primary-800 border-b-2 border-accent-indigo inline-block pb-2">
+                    Efficacy & Impact Metrics</h2>
+                <p class="text-slate-600 mb-6 text-sm">Quantitative insights into the physiological impact of key
+                    interventions based on clinical and preclinical data.</p>
+                <div class="chart-container" style="height: 360px;">
+                    <canvas id="efficacyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16 mb-8">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-extrabold text-primary-900">Five Mechanistic Categories</h2>
+                <p class="text-slate-500 mt-2 max-w-3xl mx-auto">Every intervention below targets one of five distinct levers. Combination therapy is increasingly seen as the end-state, with one drug from each category working in concert.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="glass-card rounded-xl p-5 border-t-4 border-accent-indigo">
+                    <div class="text-xs font-bold uppercase tracking-widest text-accent-indigo mb-2">Category 1</div>
+                    <h3 class="font-bold text-primary-900 mb-2">Open the Channels</h3>
+                    <p class="text-xs text-slate-600 mb-3">Pharmacologically expand interstitial space to amplify CSF flow.</p>
+                    <div class="text-xs space-x-1">
+                        <a href="carvedilol.html" class="text-accent-indigo hover:underline">Carvedilol</a> ·
+                        <a href="acx_02.html" class="text-accent-indigo hover:underline">ACX-02</a>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-5 border-t-4 border-purple-500">
+                    <div class="text-xs font-bold uppercase tracking-widest text-purple-600 mb-2">Category 2</div>
+                    <h3 class="font-bold text-primary-900 mb-2">Deepen the Pump</h3>
+                    <p class="text-xs text-slate-600 mb-3">Amplify slow-wave activity to drive larger CSF pulsations.</p>
+                    <div class="text-xs space-x-1">
+                        <a href="acoustic_ptas.html" class="text-purple-600 hover:underline">PTAS</a> ·
+                        <a href="compound_x.html" class="text-purple-600 hover:underline">Compound X</a> ·
+                        <a href="melatonin.html" class="text-purple-600 hover:underline">Melatonin</a>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-5 border-t-4 border-accent-rose">
+                    <div class="text-xs font-bold uppercase tracking-widest text-accent-rose mb-2">Category 3</div>
+                    <h3 class="font-bold text-primary-900 mb-2">Stop Production</h3>
+                    <p class="text-xs text-slate-600 mb-3">Silence the SNCA gene at its source via RNA interference.</p>
+                    <div class="text-xs space-x-1">
+                        <a href="NCT07216066.html" class="text-accent-rose hover:underline">ALN-SNCA</a>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-5 border-t-4 border-accent-amber">
+                    <div class="text-xs font-bold uppercase tracking-widest text-accent-amber mb-2">Category 4</div>
+                    <h3 class="font-bold text-primary-900 mb-2">Preserve the Plumbing</h3>
+                    <p class="text-xs text-slate-600 mb-3">Stabilise astrocytes &amp; AQP4 polarisation so flow stays possible.</p>
+                    <div class="text-xs space-x-1">
+                        <a href="blarcamesine.html" class="text-accent-amber hover:underline">Blarcamesine</a>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-5 border-t-4 border-accent-teal">
+                    <div class="text-xs font-bold uppercase tracking-widest text-accent-teal mb-2">Category 5</div>
+                    <h3 class="font-bold text-primary-900 mb-2">Protect the Architecture</h3>
+                    <p class="text-xs text-slate-600 mb-3">Behavioural &amp; positional measures that prevent fragmentation.</p>
+                    <div class="text-xs space-x-1">
+                        <a href="lateral_posture.html" class="text-accent-teal hover:underline">Lateral Posture</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16 mb-8 text-center">
+            <h2 class="text-3xl font-extrabold text-primary-900">Intervention Deep Dive</h2>
+            <p class="text-slate-500 mt-2">Current stage, mechanisms, and specific data for each therapy.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div
+                class="glass-card rounded-2xl p-6 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300 border-t-4 border-accent-emerald">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-primary-900"><a href="melatonin.html" class="hover:text-accent-emerald transition-colors">Melatonin Therapy</a></h3>
+                    <span class="badge badge-clinical">Clinical & Ph 1</span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mechanism</span>
+                    <p class="text-sm text-slate-700 mt-1">First-line chronobiotic & antioxidant. Stabilizes sleep
+                        stages and protects AQP4 astrocytic channels from neuroinflammation.</p>
+                </div>
+                <div class="mt-auto bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <span class="text-xs font-semibold text-accent-emerald uppercase tracking-wider">Efficacy
+                        Data</span>
+                    <ul class="text-sm text-slate-700 mt-2 space-y-2 list-disc list-inside">
+                        <li><strong>50%+ reduction</strong> in REM without atonia (RWA) and clinical RBD symptoms at
+                            3-10mg.</li>
+                        <li>High-dose variants (40-100mg) currently in safety trials for direct neuroprotection and
+                            glymphatic rescue.</li>
+                    </ul>
+                    <a href="melatonin.html" class="inline-flex items-center mt-3 text-xs font-bold text-accent-emerald hover:text-emerald-800">
+                        View full breakdown &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="glass-card rounded-2xl p-6 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300 border-t-4 border-accent-indigo">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-primary-900"><a href="carvedilol.html" class="hover:text-accent-indigo transition-colors">Carvedilol</a></h3>
+                    <span class="badge badge-phase2">Phase 2</span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mechanism</span>
+                    <p class="text-sm text-slate-700 mt-1">Adrenergic antagonist (beta/alpha-1 blocker). Suppresses
+                        central noradrenergic tone to artificially "trick" the brain into expanding interstitial space
+                        during sleep/naps.</p>
+                </div>
+                <div class="mt-auto bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <span class="text-xs font-semibold text-accent-indigo uppercase tracking-wider">Efficacy Data</span>
+                    <ul class="text-sm text-slate-700 mt-2 space-y-2 list-disc list-inside">
+                        <li><strong>NCT03576664/NCT07432997:</strong> Hypothesized to induce up to <strong>60%
+                                expansion</strong> of interstitial volume.</li>
+                        <li>Drives massively amplified CSF pulsations visible on fMRI during daytime naps.</li>
+                    </ul>
+                    <a href="carvedilol.html" class="inline-flex items-center mt-3 text-xs font-bold text-accent-indigo hover:text-indigo-800">
+                        View full breakdown &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="glass-card rounded-2xl p-6 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300 border-t-4 border-sky-500">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-primary-900"><a href="acx_02.html" class="hover:text-sky-600 transition-colors">ACX-02</a></h3>
+                    <span class="badge badge-phase2">Phase 2 · Human</span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mechanism</span>
+                    <p class="text-sm text-slate-700 mt-1">Fixed-dose IV dexmedetomidine (α2-agonist) + oral midodrine (α1 BP stabiliser). Pharmacologically reproduces the noradrenergic-quiet, perfusion-stable state of natural slow-wave sleep.</p>
+                </div>
+                <div class="mt-auto bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">Efficacy Data</span>
+                    <ul class="text-sm text-slate-700 mt-2 space-y-2 list-disc list-inside">
+                        <li><strong>March 2026 medRxiv:</strong> First human evidence of pharmacological glymphatic clearance — significantly outperformed placebo on amyloid-β and tau reduction.</li>
+                        <li>Read-across to α-synuclein clearance is the natural next step; PD-specific cohorts being designed.</li>
+                    </ul>
+                    <a href="acx_02.html" class="inline-flex items-center mt-3 text-xs font-bold text-sky-600 hover:text-sky-800">
+                        View full breakdown &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="glass-card rounded-2xl p-6 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300 border-t-4 border-accent-teal">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-primary-900"><a href="lateral_posture.html" class="hover:text-accent-teal transition-colors">Lateral Posture</a></h3>
+                    <span class="badge badge-clinical">Behavioral</span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mechanism</span>
+                    <p class="text-sm text-slate-700 mt-1">Biomechanical alignment utilizing specialized
+                        pillows/haptics. Aligns deep cervical lymphatic drainage with gravity to minimize venous
+                        resistance.</p>
+                </div>
+                <div class="mt-auto bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <span class="text-xs font-semibold text-accent-teal uppercase tracking-wider">Efficacy Data</span>
+                    <ul class="text-sm text-slate-700 mt-2 space-y-2 list-disc list-inside">
+                        <li>Supine sleep in PD causes a <strong>297% increase</strong> in Apnea-Hypopnea Index (AHI).
+                        </li>
+                        <li>Lateral posture prevents massive fragmentation, directly correlating with lower UPDRS III
+                            motor severity.</li>
+                    </ul>
+                    <a href="lateral_posture.html" class="inline-flex items-center mt-3 text-xs font-bold text-accent-teal hover:text-teal-800">
+                        View full breakdown &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="glass-card rounded-2xl p-6 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300 border-t-4 border-accent-amber">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-primary-900"><a href="blarcamesine.html" class="hover:text-accent-amber transition-colors">Blarcamesine</a></h3>
+                    <span class="badge badge-phase2">Phase 2</span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mechanism</span>
+                    <p class="text-sm text-slate-700 mt-1">SIGMAR1 receptor agonist (ANAVEX2-73). Reduces endoplasmic
+                        reticulum stress, stabilizes astrocytes, and preserves the glymphatic network.</p>
+                </div>
+                <div class="mt-auto bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <span class="text-xs font-semibold text-accent-amber uppercase tracking-wider">Efficacy Data</span>
+                    <ul class="text-sm text-slate-700 mt-2 space-y-2 list-disc list-inside">
+                        <li><strong>March 2026 AD/PD Data:</strong> Rescued completely impaired motor function in
+                            models.</li>
+                        <li>Generated statistically significant <strong>striatal nerve regrowth</strong> after 6 weeks.
+                        </li>
+                    </ul>
+                    <a href="blarcamesine.html" class="inline-flex items-center mt-3 text-xs font-bold text-accent-amber hover:text-amber-800">
+                        View full breakdown &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="glass-card rounded-2xl p-6 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300 border-t-4 border-accent-rose">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-primary-900"><a href="NCT07216066.html" class="hover:text-accent-rose transition-colors">ALN-SNCA (RNAi)</a></h3>
+                    <span class="badge badge-phase1">Phase 1</span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mechanism</span>
+                    <p class="text-sm text-slate-700 mt-1">RNA interference therapy designed to aggressively suppress
+                        the genetic expression and de novo synthesis of alpha-synuclein.</p>
+                </div>
+                <div class="mt-auto bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <span class="text-xs font-semibold text-accent-rose uppercase tracking-wider">Efficacy Data</span>
+                    <ul class="text-sm text-slate-700 mt-2 space-y-2 list-disc list-inside">
+                        <li><a href="NCT07216066.html" class="font-bold text-accent-rose underline hover:text-rose-800">NCT07216066</a>: First-in-human trials actively measuring exact percentage of
+                            protein knockdown.</li>
+                        <li>Synergistic potential: Stops production while glymphatic enhancers flush existing
+                            aggregates.</li>
+                    </ul>
+                    <a href="NCT07216066.html" class="inline-flex items-center mt-3 text-xs font-bold text-accent-rose hover:text-rose-800">
+                        View full trial breakdown &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="glass-card rounded-2xl p-6 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300 border-t-4 border-purple-500">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-primary-900"><a href="acoustic_ptas.html" class="hover:text-purple-600 transition-colors">Acoustic PTAS</a></h3>
+                    <span class="badge badge-concept">Proof of Concept</span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mechanism</span>
+                    <p class="text-sm text-slate-700 mt-1">Phase-Locked Transcranial Acoustic Stimulation. Pink noise
+                        bursts timed to slow waves deepen sleep without waking the patient, increasing CSF pumping.</p>
+                </div>
+                <div class="mt-auto bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Efficacy Data</span>
+                    <ul class="text-sm text-slate-700 mt-2 space-y-2 list-disc list-inside">
+                        <li><strong>2025 Preprints:</strong> Dose-dependent amplification of slow-wave activity (SWA) in
+                            PD.</li>
+                        <li>Similar to 40Hz Gamma stim (which reduces toxic proteins by ~50% in Alzheimer models).</li>
+                    </ul>
+                    <a href="acoustic_ptas.html" class="inline-flex items-center mt-3 text-xs font-bold text-purple-600 hover:text-purple-800">
+                        View full breakdown &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="glass-card rounded-2xl p-6 flex flex-col h-full hover:-translate-y-1 transition-transform duration-300 border-t-4 border-fuchsia-500">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-primary-900"><a href="compound_x.html" class="hover:text-fuchsia-600 transition-colors">Compound X</a></h3>
+                    <span class="badge badge-concept">Preclinical · Repurposed</span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mechanism</span>
+                    <p class="text-sm text-slate-700 mt-1">Repurposed FDA-approved drug (identity embargoed for IP) reported to enhance slow-wave activity. Drives glymphatic flushing of <em>existing</em> α-synuclein aggregates rather than preventing new ones.</p>
+                </div>
+                <div class="mt-auto bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <span class="text-xs font-semibold text-fuchsia-600 uppercase tracking-wider">Efficacy Data</span>
+                    <ul class="text-sm text-slate-700 mt-2 space-y-2 list-disc list-inside">
+                        <li><strong>Swinburne / Zhao Yan, Oxford symposium April 2026:</strong> ~40% reduction in motor-cortex α-synuclein aggregates after 4 months of oral dosing.</li>
+                        <li>Motor and balance recovery in 20-mouse intranasal-seeding PD model. Primate work and human trial design next.</li>
+                    </ul>
+                    <a href="compound_x.html" class="inline-flex items-center mt-3 text-xs font-bold text-fuchsia-600 hover:text-fuchsia-800">
+                        View full breakdown &rarr;
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-16 glass-card rounded-2xl p-8">
+            <h2 class="text-2xl font-bold text-primary-900 mb-6 text-center">Continue Reading</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="index.html" class="block p-6 rounded-xl border-2 border-accent-teal hover:bg-accent-teal hover:text-white transition-colors group">
+                    <div class="text-xs font-bold uppercase tracking-wider text-accent-amber group-hover:text-white mb-2">Page 1 of 3 · Background</div>
+                    <h3 class="text-xl font-bold mb-2">Overview: Sleep, Glymphatics & RBD</h3>
+                    <p class="text-sm opacity-80">Why compromised brain-fluid clearance during sleep may accelerate alpha-synuclein aggregation, and the pathological feedback loop linking RBD to Parkinson's.</p>
+                </a>
+                <a href="NCT07216066.html" class="block p-6 rounded-xl border-2 border-accent-rose hover:bg-accent-rose hover:text-white transition-colors group">
+                    <div class="text-xs font-bold uppercase tracking-wider text-accent-amber group-hover:text-white mb-2">Page 3 of 3 · Trial Detail</div>
+                    <h3 class="text-xl font-bold mb-2">NCT07216066 — ALN-SNCA RNAi</h3>
+                    <p class="text-sm opacity-80">Mechanism of action, projected CSF biomarker knockdown curves, cohort design, and evaluation timeline for the first-in-human SNCA silencing trial.</p>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-primary-900 text-white py-8 text-center mt-12">
+                <p class="text-sm opacity-75 max-w-3xl mx-auto px-4 mb-4">
+            Disclaimer: This site is for educational and informational purposes only. It is not medical advice and should not be used to diagnose, treat, prevent, or make medication or trial-participation decisions. Please consult a qualified clinician for personal medical guidance.
+        </p>
+<div class="flex flex-wrap gap-3 justify-center text-sm mb-3">
+            <a href="index.html" class="text-accent-teal hover:text-white transition-colors">Overview</a>
+            <span class="opacity-50">·</span>
+            <a href="possible_interventions.html" class="text-accent-teal hover:text-white transition-colors">Treatment Pipeline</a>
+        </div>
+        <div class="flex flex-wrap gap-3 justify-center text-xs opacity-90">
+            <span class="text-slate-400">Deep dives:</span>
+            <a href="melatonin.html" class="text-accent-teal hover:text-white transition-colors">Melatonin</a>
+            <span class="opacity-50">·</span>
+            <a href="carvedilol.html" class="text-accent-teal hover:text-white transition-colors">Carvedilol</a>
+            <span class="opacity-50">·</span>
+            <a href="acx_02.html" class="text-accent-teal hover:text-white transition-colors">ACX-02</a>
+            <span class="opacity-50">·</span>
+            <a href="lateral_posture.html" class="text-accent-teal hover:text-white transition-colors">Lateral Posture</a>
+            <span class="opacity-50">·</span>
+            <a href="blarcamesine.html" class="text-accent-teal hover:text-white transition-colors">Blarcamesine</a>
+            <span class="opacity-50">·</span>
+            <a href="NCT07216066.html" class="text-accent-teal hover:text-white transition-colors">ALN-SNCA</a>
+            <span class="opacity-50">·</span>
+            <a href="acoustic_ptas.html" class="text-accent-teal hover:text-white transition-colors">Acoustic PTAS</a>
+            <span class="opacity-50">·</span>
+            <a href="compound_x.html" class="text-accent-teal hover:text-white transition-colors">Compound X</a>
+        </div>
+    </footer>
+
+    <script>
+        const processLabels = (labels) => {
+            return labels.map(label => {
+                if (typeof label !== 'string' || label.length <= 16) return label;
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = words[0];
+                for (let i = 1; i < words.length; i++) {
+                    if (currentLine.length + 1 + words[i].length <= 16) {
+                        currentLine += ' ' + words[i];
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            });
+        };
+
+        const commonTooltip = {
+            callbacks: {
+                title: function (tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const ctxModalities = document.getElementById('modalitiesChart').getContext('2d');
+        new Chart(ctxModalities, {
+            type: 'doughnut',
+            data: {
+                labels: processLabels(['Pharmacological (Receptor/Enzyme Targeting)', 'Neuromodulation (Acoustic/Electrical)', 'Gene & Biological (RNAi/Antibodies)', 'Behavioral & Positional']),
+                datasets: [{
+                    data: [35, 25, 25, 15],
+                    backgroundColor: ['#4F46E5', '#0D9488', '#E11D48', '#D97706'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { font: { family: "'Plus Jakarta Sans', sans-serif" }, boxWidth: 15 }
+                    },
+                    tooltip: commonTooltip
+                }
+            }
+        });
+
+        const ctxEfficacy = document.getElementById('efficacyChart').getContext('2d');
+        new Chart(ctxEfficacy, {
+            type: 'bar',
+            data: {
+                labels: processLabels([
+                    'Melatonin: RWA/RBD Symptom Reduction',
+                    'Carvedilol: Interstitial Expansion',
+                    '40Hz Gamma: Toxic Protein Reduction',
+                    'Supine Posture: AHI Increase (Negative Impact)'
+                ]),
+                datasets: [{
+                    label: 'Magnitude of Effect (%)',
+                    data: [50, 60, 50, 297],
+                    backgroundColor: [
+                        'rgba(5, 150, 105, 0.8)',
+                        'rgba(79, 70, 229, 0.8)',
+                        'rgba(147, 51, 234, 0.8)',
+                        'rgba(225, 29, 72, 0.8)'
+                    ],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltip
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(0,0,0,0.05)' },
+                        title: { display: true, text: 'Percentage (%)', font: { family: "'Plus Jakarta Sans', sans-serif", weight: 'bold' } }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: {
+                            autoSkip: false,
+                            font: { family: "'Plus Jakarta Sans', sans-serif", size: 12 }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

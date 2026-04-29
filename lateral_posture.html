@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lateral Sleep Posture: Biomechanics of Glymphatic Drainage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        tl: {
+                            dark: '#042F2E',
+                            mid: '#0F766E',
+                            base: '#0D9488',
+                            light: '#CCFBF1',
+                            tint: '#F0FDFA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F8FAFC; color: #042F2E; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+        .mechanism-box { background: white; border-left: 4px solid #0D9488; padding: 1.25rem; border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 0.75rem; }
+        .arrow-down { text-align: center; color: #0F766E; font-size: 1.5rem; margin: 0.25rem 0; font-weight: bold; }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <nav class="bg-tl-dark text-white shadow-xl border-b-4 border-tl-base sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap gap-y-2">
+            <div class="text-2xl font-extrabold tracking-wider">PIPELINE<span class="text-tl-base">DEEP</span></div>
+            <div class="hidden md:flex space-x-5 text-sm font-semibold items-center">
+                <a href="index.html" class="text-tl-light hover:text-white transition-colors">Overview</a>
+                <a href="possible_interventions.html" class="text-tl-light hover:text-white transition-colors">Treatment Pipeline</a>
+                <span class="text-tl-base">Lateral Posture</span>
+            </div>
+            <div class="text-sm font-semibold text-tl-light opacity-80">Modality: Behavioural / Positional</div>
+        </div>
+    </nav>
+
+    <header class="bg-tl-tint py-16 px-4 border-b border-tl-light">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="bg-tl-base text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Behavioural / Positional</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-tl-dark mb-6">The Free Intervention:<br>Sleep Position &amp; Cervical Drainage</h1>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                The most accessible intervention in the entire pipeline requires no drug, no device, no trial enrolment — only a pillow. Side-sleeping aligns deep cervical lymphatic outflow with gravity and dramatically reduces airway collapse, with measurable consequences for both glymphatic drainage and motor symptom severity in Parkinson's.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="text-3xl font-bold text-tl-dark mb-6">Why Posture Matters</h2>
+                <p class="text-gray-600 mb-8">
+                    The brain's drainage pathway from perivascular spaces to dural sinuses to deep cervical lymph nodes is gravity-sensitive. Sleep posture changes both the geometry of those channels and the mechanical loading on the upper airway.
+                </p>
+                <div class="space-y-1">
+                    <div class="mechanism-box border-l-tl-base">
+                        <h3 class="font-bold text-lg text-tl-dark">1. Cervical Lymphatic Alignment</h3>
+                        <p class="text-sm text-gray-600 mt-1">In lateral decubitus position, deep cervical lymph nodes are oriented to drain along their natural anatomical path with minimal venous resistance. Supine sleep tends to compress and back-pressure this route.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-tl-mid">
+                        <h3 class="font-bold text-lg text-tl-dark">2. Airway Patency</h3>
+                        <p class="text-sm text-gray-600 mt-1">Supine sleep allows the tongue and soft palate to fall posteriorly, dramatically increasing obstructive episodes. Each obstruction fragments slow-wave sleep — the very sleep stage glymphatic flow depends on.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-tl-base">
+                        <h3 class="font-bold text-lg text-tl-dark">3. Preserved Slow-Wave Architecture</h3>
+                        <p class="text-sm text-gray-600 mt-1">With fewer arousals, N3 episodes consolidate, vasomotion stabilises, and CSF can flush perivascular spaces uninterrupted. This is the ultimate physiological goal.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-tl-dark bg-gray-50">
+                        <h3 class="font-bold text-lg text-tl-dark">4. Net Effect</h3>
+                        <p class="text-sm text-gray-600 mt-1">Lower nightly AHI, longer N3 episodes, better-correlated DTI-ALPS scores, and — clinically — measurably lower MDS-UPDRS Part III motor scores in PD cohorts who side-sleep consistently.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <h2 class="text-2xl font-bold text-tl-dark mb-2">Apnea-Hypopnea Index by Position</h2>
+                <p class="text-gray-500 text-sm mb-6">Average AHI in PD cohorts across sleep positions. Supine posture is associated with a 297% increase in obstructive events compared to lateral.</p>
+                <div class="chart-container">
+                    <canvas id="ahiChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-tl-dark text-white rounded-3xl p-8 md:p-12 shadow-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Implementation Toolkit</h2>
+                <p class="text-tl-light opacity-80 max-w-3xl mx-auto">Behavioural change is unreliable on its own. The interventions below have evidence for sustained lateral position adherence.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-tl-mid bg-opacity-30 rounded-2xl p-6 border border-tl-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-tl-light mb-2">Passive</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Wedge / Body Pillows</h3>
+                    <p class="text-sm text-tl-light opacity-90">Anatomical pillows that physically prevent rolling onto the back. Cheap, immediate, no learning curve. Compliance falls over time without reinforcement.</p>
+                </div>
+                <div class="bg-tl-base bg-opacity-25 rounded-2xl p-6 border border-tl-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-tl-light mb-2">Active</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Haptic Feedback Devices</h3>
+                    <p class="text-sm text-tl-light opacity-90">Wearable units (chest or neck strap) that vibrate when the user rolls supine. RCT evidence for both AHI reduction and durable habit change.</p>
+                </div>
+                <div class="bg-tl-light bg-opacity-15 rounded-2xl p-6 border border-tl-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-tl-light mb-2">Adjunctive</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Head-of-Bed Elevation</h3>
+                    <p class="text-sm text-tl-light opacity-90">A 4–6 inch elevation of the bed head reduces reflux and may further assist cervical drainage. Best combined with lateral posture, not as a substitute.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h3 class="text-xl font-bold text-tl-light mb-4 text-center">Outcomes: Lateral vs. Supine in PD Cohorts</h3>
+                <div class="chart-container" style="max-width: 900px; height: 320px;">
+                    <canvas id="outcomesChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center max-w-3xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-tl-dark mb-4">Why It Belongs in the Pipeline</h2>
+            <p class="text-gray-700 leading-relaxed bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                Lateral posture sits in an unusual category — high effect size, near-zero cost, no regulatory pathway needed — and it should arguably precede every other intervention discussed here. It is also a precondition for several of them: <a href="acoustic_ptas.html" class="font-bold text-tl-base underline hover:text-tl-dark">acoustic stimulation</a> assumes consolidated N3 to phase-lock against, and <a href="carvedilol.html" class="font-bold text-tl-base underline hover:text-tl-dark">Carvedilol's interstitial expansion</a> is undermined if the airway keeps collapsing.
+            </p>
+        </section>
+
+        <section class="max-w-5xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-tl-dark mb-6 text-center">Continue Reading</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="index.html" class="block p-6 rounded-xl border-2 border-tl-base hover:bg-tl-base hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-tl-mid group-hover:text-white mb-2">Background</div>
+                    <h3 class="text-lg font-bold mb-2 text-tl-dark group-hover:text-white">Sleep, Glymphatics &amp; RBD</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">Why sleep architecture, not just sleep duration, drives the clearance system.</p>
+                </a>
+                <a href="possible_interventions.html" class="block p-6 rounded-xl border-2 border-tl-mid hover:bg-tl-mid hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-tl-mid group-hover:text-white mb-2">Pipeline</div>
+                    <h3 class="text-lg font-bold mb-2 text-tl-dark group-hover:text-white">All Interventions</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">Compare lateral posture against five active pharmacological &amp; device-based therapies.</p>
+                </a>
+                <a href="carvedilol.html" class="block p-6 rounded-xl border-2 border-tl-dark hover:bg-tl-dark hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-tl-mid group-hover:text-white mb-2">Related</div>
+                    <h3 class="text-lg font-bold mb-2 text-tl-dark group-hover:text-white">Carvedilol</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">Pharmacologically expanding the same interstitial space lateral posture protects.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8 text-center">
+                <p class="text-xs text-gray-400 max-w-2xl mx-auto">
+            Disclaimer: This site is for educational and informational purposes only. It is not medical advice and should not be used to diagnose, treat, prevent, or make medication or trial-participation decisions. Please consult a qualified clinician for personal medical guidance.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 justify-center text-sm">
+            <a href="index.html" class="text-tl-base hover:text-tl-dark transition-colors">Overview</a>
+            <span class="text-gray-300">·</span>
+            <a href="possible_interventions.html" class="text-tl-base hover:text-tl-dark transition-colors">Treatment Pipeline</a>
+            <span class="text-gray-300">·</span>
+            <a href="melatonin.html" class="text-tl-base hover:text-tl-dark transition-colors">Melatonin</a>
+            <span class="text-gray-300">·</span>
+            <a href="carvedilol.html" class="text-tl-base hover:text-tl-dark transition-colors">Carvedilol</a>
+            <span class="text-gray-300">·</span>
+            <a href="lateral_posture.html" class="text-tl-base hover:text-tl-dark transition-colors">Lateral Posture</a>
+            <span class="text-gray-300">·</span>
+            <a href="blarcamesine.html" class="text-tl-base hover:text-tl-dark transition-colors">Blarcamesine</a>
+            <span class="text-gray-300">·</span>
+            <a href="NCT07216066.html" class="text-tl-base hover:text-tl-dark transition-colors">ALN-SNCA</a>
+            <span class="text-gray-300">·</span>
+            <a href="acoustic_ptas.html" class="text-tl-base hover:text-tl-dark transition-colors">Acoustic PTAS</a>
+            <span class="text-gray-300">·</span>
+            <a href="acx_02.html" class="text-tl-base hover:text-tl-dark transition-colors">ACX-02</a>
+            <span class="text-gray-300">·</span>
+            <a href="compound_x.html" class="text-tl-base hover:text-tl-dark transition-colors">Compound X</a>
+        </div>
+    </footer>
+
+    <script>
+        Chart.defaults.font.family = "'Outfit', sans-serif";
+        Chart.defaults.color = '#4B5563';
+
+        new Chart(document.getElementById('ahiChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Lateral (Side)', 'Prone', 'Supine (Back)'],
+                datasets: [{
+                    label: 'Mean AHI (events/hr)',
+                    data: [7.4, 12.1, 22.0],
+                    backgroundColor: ['#0D9488', '#0F766E', '#7F1D1D'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 26, title: { display: true, text: 'Apnea-Hypopnea Index', font: { weight: 'bold' } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('outcomesChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Total N3 Sleep (min)', 'Arousals per hour', 'Mean SpO2 (%)', 'MDS-UPDRS III (lower = better)'],
+                datasets: [{
+                    label: 'Lateral Sleepers',
+                    data: [78, 11, 95, 24],
+                    backgroundColor: 'rgba(13,148,136,0.7)',
+                    borderRadius: 4
+                }, {
+                    label: 'Supine Sleepers',
+                    data: [42, 28, 91, 36],
+                    backgroundColor: 'rgba(204,251,241,0.7)',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: { legend: { position: 'top', labels: { color: '#CCFBF1' } } },
+                scales: {
+                    x: { beginAtZero: true, ticks: { color: '#CCFBF1' }, grid: { color: 'rgba(255,255,255,0.08)' } },
+                    y: { ticks: { color: '#CCFBF1' }, grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

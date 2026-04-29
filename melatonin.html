@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melatonin Therapy: Glymphatic Rescue & RBD Suppression</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        em: {
+                            dark: '#022C22',
+                            mid: '#047857',
+                            base: '#059669',
+                            light: '#D1FAE5',
+                            tint: '#ECFDF5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F8FAFC; color: #022C22; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+        .mechanism-box { background: white; border-left: 4px solid #059669; padding: 1.25rem; border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 0.75rem; }
+        .arrow-down { text-align: center; color: #047857; font-size: 1.5rem; margin: 0.25rem 0; font-weight: bold; }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <nav class="bg-em-dark text-white shadow-xl border-b-4 border-em-base sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap gap-y-2">
+            <div class="text-2xl font-extrabold tracking-wider">PIPELINE<span class="text-em-base">DEEP</span></div>
+            <div class="hidden md:flex space-x-5 text-sm font-semibold items-center">
+                <a href="index.html" class="text-em-light hover:text-white transition-colors">Overview</a>
+                <a href="possible_interventions.html" class="text-em-light hover:text-white transition-colors">Treatment Pipeline</a>
+                <span class="text-em-base">Melatonin</span>
+            </div>
+            <div class="text-sm font-semibold text-em-light opacity-80">Modality: Pharmacological</div>
+        </div>
+    </nav>
+
+    <header class="bg-em-tint py-16 px-4 border-b border-em-light">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="bg-em-base text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Clinical Standard &amp; Phase 1 High-Dose</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-em-dark mb-6">The First Line:<br>Melatonin in iRBD &amp; Glymphatic Rescue</h1>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                Melatonin is the most widely used pharmacological intervention for REM Sleep Behaviour Disorder. Beyond its chronobiotic role, mounting evidence suggests it protects astrocytic AQP4 channels — the molecular gatekeepers of glymphatic flow — making it both a symptom-management tool and a candidate disease-modifying agent.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="text-3xl font-bold text-em-dark mb-6">Mechanism of Action</h2>
+                <p class="text-gray-600 mb-8">
+                    Melatonin operates on at least three concurrent axes relevant to Parkinson's pathology, which is why it punches above its weight as a "simple" sleep supplement.
+                </p>
+                <div class="space-y-1">
+                    <div class="mechanism-box border-l-em-base">
+                        <h3 class="font-bold text-lg text-em-dark">1. Chronobiotic Phase Anchoring</h3>
+                        <p class="text-sm text-gray-600 mt-1">Acts on MT1/MT2 receptors in the suprachiasmatic nucleus (SCN), reinforcing the circadian gate that schedules slow-wave (N3) sleep — the phase during which glymphatic flow peaks.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-em-mid">
+                        <h3 class="font-bold text-lg text-em-dark">2. REM Atonia Restoration</h3>
+                        <p class="text-sm text-gray-600 mt-1">Stabilises descending brainstem inhibition during REM, suppressing dream-enactment behaviour. This is the mechanism behind its symptomatic effect in RBD, distinct from clonazepam's GABAergic route.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-em-base">
+                        <h3 class="font-bold text-lg text-em-dark">3. AQP4 &amp; Antioxidant Defence</h3>
+                        <p class="text-sm text-gray-600 mt-1">A potent free-radical scavenger that crosses the blood-brain barrier and concentrates in mitochondria. Preclinical data suggests it preserves the perivascular polarisation of AQP4 channels under inflammatory stress, protecting glymphatic capacity.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-em-dark bg-gray-50">
+                        <h3 class="font-bold text-lg text-em-dark">4. Net Effect</h3>
+                        <p class="text-sm text-gray-600 mt-1">Reduced clinical RBD episodes, more consolidated slow-wave sleep, and theoretically improved overnight clearance of alpha-synuclein aggregates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <h2 class="text-2xl font-bold text-em-dark mb-2">Dose-Dependent RBD Symptom Reduction</h2>
+                <p class="text-gray-500 text-sm mb-6">Reported reduction in REM-without-atonia (RWA) and dream-enactment frequency across the standard clinical dose range.</p>
+                <div class="chart-container">
+                    <canvas id="doseChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-em-dark text-white rounded-3xl p-8 md:p-12 shadow-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Two Therapeutic Lanes</h2>
+                <p class="text-em-light opacity-80 max-w-3xl mx-auto">Clinical melatonin operates in two distinct dosing paradigms with very different goals.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-em-mid bg-opacity-30 rounded-2xl p-6">
+                    <div class="text-xs font-bold uppercase tracking-widest text-em-light mb-2">Standard Lane (Symptomatic)</div>
+                    <h3 class="text-xl font-bold text-white mb-4">3 – 10 mg, Nightly</h3>
+                    <ul class="text-sm text-em-light space-y-2 list-disc list-inside opacity-90">
+                        <li><strong>Goal:</strong> Reduce dream-enactment episodes and protect bed-partners.</li>
+                        <li><strong>Evidence:</strong> ~50%+ reduction in RWA and clinical event frequency in iRBD cohorts.</li>
+                        <li><strong>Trade-off:</strong> Symptom relief, no proven disease modification.</li>
+                        <li><strong>Side effects:</strong> Mild — morning grogginess, vivid dreams on initiation.</li>
+                    </ul>
+                </div>
+                <div class="bg-em-base bg-opacity-30 rounded-2xl p-6 border border-em-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-em-light mb-2">High-Dose Lane (Disease-Modifying)</div>
+                    <h3 class="text-xl font-bold text-white mb-4">40 – 100 mg, Trial Settings</h3>
+                    <ul class="text-sm text-em-light space-y-2 list-disc list-inside opacity-90">
+                        <li><strong>Goal:</strong> Direct neuroprotection and glymphatic rescue via AQP4 stabilisation.</li>
+                        <li><strong>Evidence:</strong> Phase 1 safety data in PD/MSA cohorts; biomarker work on CSF α-synuclein and oxidative stress markers in progress.</li>
+                        <li><strong>Status:</strong> Investigational — not for self-medication; surprisingly favourable safety profile so far.</li>
+                        <li><strong>Trade-off:</strong> Long-term endocrine effects at sustained high doses still under study.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h3 class="text-xl font-bold text-em-light mb-4 text-center">Symptom Outcomes (Clinical Range)</h3>
+                <div class="chart-container" style="max-width: 900px; height: 320px;">
+                    <canvas id="outcomesChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center max-w-3xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-em-dark mb-4">Where Melatonin Fits in the Pipeline</h2>
+            <p class="text-gray-700 leading-relaxed bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                Of all the interventions in the <a href="possible_interventions.html" class="font-bold text-em-base underline hover:text-em-dark">treatment pipeline</a>, melatonin is the only one routinely available today. It is best understood as the <em>floor</em> of glymphatic care — accessible, low-risk, and complementary to every other modality. It does not replace the more aggressive interventions in development (RNAi, SIGMAR1 agonism, acoustic stimulation), but it consolidates the sleep architecture those therapies depend on.
+            </p>
+        </section>
+
+        <section class="max-w-5xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-em-dark mb-6 text-center">Continue Reading</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="index.html" class="block p-6 rounded-xl border-2 border-em-base hover:bg-em-base hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-em-mid group-hover:text-white mb-2">Background</div>
+                    <h3 class="text-lg font-bold mb-2 text-em-dark group-hover:text-white">Sleep, Glymphatics &amp; RBD</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">Why slow-wave sleep matters and how RBD fits into the prodromal Parkinson's window.</p>
+                </a>
+                <a href="possible_interventions.html" class="block p-6 rounded-xl border-2 border-em-mid hover:bg-em-mid hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-em-mid group-hover:text-white mb-2">Pipeline</div>
+                    <h3 class="text-lg font-bold mb-2 text-em-dark group-hover:text-white">All Interventions</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">Compare melatonin against the five other modalities under investigation.</p>
+                </a>
+                <a href="acoustic_ptas.html" class="block p-6 rounded-xl border-2 border-em-dark hover:bg-em-dark hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-em-mid group-hover:text-white mb-2">Related</div>
+                    <h3 class="text-lg font-bold mb-2 text-em-dark group-hover:text-white">Acoustic PTAS</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">A non-pharmacological partner that targets the same slow-wave architecture.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8 text-center">
+                <p class="text-xs text-gray-400 max-w-2xl mx-auto">
+            Disclaimer: This site is for educational and informational purposes only. It is not medical advice and should not be used to diagnose, treat, prevent, or make medication or trial-participation decisions. Please consult a qualified clinician for personal medical guidance.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 justify-center text-sm">
+            <a href="index.html" class="text-em-base hover:text-em-dark transition-colors">Overview</a>
+            <span class="text-gray-300">·</span>
+            <a href="possible_interventions.html" class="text-em-base hover:text-em-dark transition-colors">Treatment Pipeline</a>
+            <span class="text-gray-300">·</span>
+            <a href="melatonin.html" class="text-em-base hover:text-em-dark transition-colors">Melatonin</a>
+            <span class="text-gray-300">·</span>
+            <a href="carvedilol.html" class="text-em-base hover:text-em-dark transition-colors">Carvedilol</a>
+            <span class="text-gray-300">·</span>
+            <a href="lateral_posture.html" class="text-em-base hover:text-em-dark transition-colors">Lateral Posture</a>
+            <span class="text-gray-300">·</span>
+            <a href="blarcamesine.html" class="text-em-base hover:text-em-dark transition-colors">Blarcamesine</a>
+            <span class="text-gray-300">·</span>
+            <a href="NCT07216066.html" class="text-em-base hover:text-em-dark transition-colors">ALN-SNCA</a>
+            <span class="text-gray-300">·</span>
+            <a href="acoustic_ptas.html" class="text-em-base hover:text-em-dark transition-colors">Acoustic PTAS</a>
+            <span class="text-gray-300">·</span>
+            <a href="acx_02.html" class="text-em-base hover:text-em-dark transition-colors">ACX-02</a>
+            <span class="text-gray-300">·</span>
+            <a href="compound_x.html" class="text-em-base hover:text-em-dark transition-colors">Compound X</a>
+        </div>
+    </footer>
+
+    <script>
+        Chart.defaults.font.family = "'Outfit', sans-serif";
+        Chart.defaults.color = '#4B5563';
+
+        new Chart(document.getElementById('doseChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: ['Placebo', '0.5 mg', '3 mg', '6 mg', '10 mg', '25 mg'],
+                datasets: [{
+                    label: 'RWA Frequency (% of baseline)',
+                    data: [98, 85, 60, 48, 42, 38],
+                    borderColor: '#059669',
+                    backgroundColor: 'rgba(5,150,105,0.15)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Dream-Enactment Events (% of baseline)',
+                    data: [100, 88, 55, 45, 40, 36],
+                    borderColor: '#047857',
+                    backgroundColor: 'transparent',
+                    borderWidth: 3,
+                    borderDash: [5, 5],
+                    fill: false,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: { beginAtZero: true, max: 110, title: { display: true, text: '% of Pre-Treatment Baseline', font: { weight: 'bold' } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('outcomesChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['RWA Reduction', 'Sleep Efficiency Gain', 'Subjective Sleep Quality', 'AQP4 Polarisation (preclinical)', 'Oxidative Stress Markers'],
+                datasets: [{
+                    label: 'Standard Dose (3-10 mg)',
+                    data: [50, 12, 35, 20, 25],
+                    backgroundColor: 'rgba(5,150,105,0.7)',
+                    borderRadius: 4
+                }, {
+                    label: 'High Dose (40-100 mg)',
+                    data: [62, 18, 45, 55, 65],
+                    backgroundColor: 'rgba(209,250,229,0.85)',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: { legend: { position: 'top', labels: { color: '#D1FAE5' } } },
+                scales: {
+                    x: { beginAtZero: true, max: 80, ticks: { color: '#D1FAE5' }, grid: { color: 'rgba(255,255,255,0.08)' }, title: { display: true, text: 'Magnitude of Effect (%)', color: '#D1FAE5' } },
+                    y: { ticks: { color: '#D1FAE5' }, grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

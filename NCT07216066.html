@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCT07216066: ALN-SNCA RNAi Therapy for Parkinson's</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        genetics: {
+                            dark: '#170F2E',
+                            purple: '#7C3AED',
+                            fuchsia: '#D946EF',
+                            blue: '#3B82F6',
+                            light: '#F3E8FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #170F2E;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .mechanism-box {
+            background: white;
+            border-left: 4px solid #7C3AED;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .arrow-down {
+            text-align: center;
+            color: #D946EF;
+            font-size: 1.5rem;
+            margin: 0.5rem 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- 
+CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in the output.
+PLAN SUMMARY: The infographic is structured to introduce ALN-SNCA (NCT07216066), explain its RNAi mechanism via an HTML flow diagram, and present trial data/projections using Chart.js.
+CHART SUMMARY: 
+1. Expected Knockdown (Goal: Change) -> Line Chart (Chart.js) -> Shows dose-dependent reduction over time. No SVG.
+2. Trial Endpoints (Goal: Organize) -> Horizontal Bar Chart (Chart.js) -> Shows timeline of safety/biomarker evaluations. No SVG.
+3. Patient Cohort (Goal: Compare) -> Doughnut Chart (Chart.js) -> Shows distribution of trial participants. No SVG.
+-->
+
+    <nav class="bg-genetics-dark text-white shadow-xl border-b-4 border-genetics-fuchsia sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap gap-y-2">
+            <div class="text-2xl font-extrabold tracking-wider">TRIAL<span class="text-genetics-fuchsia">WATCH</span>
+            </div>
+            <div class="hidden md:flex space-x-5 text-sm font-semibold items-center">
+                <a href="index.html" class="text-genetics-light hover:text-genetics-fuchsia transition-colors">Overview</a>
+                <a href="possible_interventions.html" class="text-genetics-light hover:text-genetics-fuchsia transition-colors">Treatment Pipeline</a>
+                <span class="text-genetics-fuchsia">Trial Spotlight</span>
+            </div>
+            <div class="text-sm font-semibold text-genetics-light opacity-80">Protocol: NCT07216066</div>
+        </div>
+    </nav>
+
+    <header class="bg-genetics-light py-16 px-4 border-b border-purple-100">
+        <div class="max-w-5xl mx-auto text-center">
+            <span
+                class="bg-genetics-purple text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Phase
+                1 Clinical Trial</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-genetics-dark mb-6">Silencing the Source:<br>ALN-SNCA
+                RNAi Therapy</h1>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                NCT07216066 is a landmark Phase 1 study evaluating ALN-SNCA, an investigational RNA interference (RNAi)
+                therapeutic. Instead of clearing existing pathological proteins, this intervention targets the genetic
+                root, aiming to halt the production of alpha-synuclein before it can aggregate and cause Parkinson's
+                Disease or related synucleinopathies.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="text-3xl font-bold text-genetics-dark mb-6">Mechanism of Action (RNAi)</h2>
+                <p class="text-gray-600 mb-8">
+                    ALN-SNCA utilizes the brain's natural cellular machinery to "silence" specific genes. By delivering
+                    small interfering RNA (siRNA) directly to the central nervous system via intrathecal injection, the
+                    therapy intercepts the blueprints for alpha-synuclein.
+                </p>
+                <div class="space-y-2">
+                    <div class="mechanism-box border-l-genetics-blue">
+                        <h3 class="font-bold text-lg text-genetics-dark">1. Intrathecal Administration</h3>
+                        <p class="text-sm text-gray-600 mt-1">The siRNA conjugate is delivered directly into the
+                            cerebrospinal fluid (CSF) to bypass the blood-brain barrier and reach cortical and
+                            subcortical neurons.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-genetics-purple">
+                        <h3 class="font-bold text-lg text-genetics-dark">2. Target mRNA Binding</h3>
+                        <p class="text-sm text-gray-600 mt-1">Inside the neuron, the siRNA binds specifically to the
+                            messenger RNA (mRNA) transcribed from the SNCA gene (the blueprint for alpha-synuclein).</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-genetics-fuchsia">
+                        <h3 class="font-bold text-lg text-genetics-dark">3. Catalytic Degradation</h3>
+                        <p class="text-sm text-gray-600 mt-1">The binding recruits the RNA-induced silencing complex
+                            (RISC), which physically cleaves and destroys the SNCA mRNA.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-genetics-dark bg-gray-50">
+                        <h3 class="font-bold text-lg text-genetics-dark">4. Halted Protein Synthesis</h3>
+                        <p class="text-sm text-gray-600 mt-1">Without the mRNA blueprint, the neuron stops producing new
+                            alpha-synuclein protein, drastically lowering its concentration and preventing toxic
+                            aggregation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <h2 class="text-2xl font-bold text-genetics-dark mb-2">Projected Efficacy: CSF Biomarkers</h2>
+                <p class="text-gray-500 text-sm mb-6">Estimated dose-dependent reduction of alpha-synuclein in
+                    cerebrospinal fluid over a 24-week period following a single dose, based on preclinical models.</p>
+                <div class="chart-container">
+                    <canvas id="knockdownChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-genetics-dark text-white rounded-3xl p-8 md:p-12 shadow-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Trial Structure & Endpoints</h2>
+                <p class="text-genetics-light opacity-80 max-w-2xl mx-auto">As a Phase 1 trial, NCT07216066 primarily
+                    focuses on establishing safety, tolerability, and determining the optimal therapeutic dosage in
+                    humans.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-bold text-genetics-fuchsia mb-4">Cohort Distribution</h3>
+                    <p class="text-sm text-gray-300 mb-6">The trial utilizes a staggered enrollment approach, beginning
+                        with healthy volunteers before advancing to patients with early-stage Parkinson's Disease.</p>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="cohortChart"></canvas>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-genetics-blue mb-4">Evaluation Timeline</h3>
+                    <p class="text-sm text-gray-300 mb-6">Primary and secondary outcomes are measured across a rigorous
+                        schedule to track both acute safety and prolonged biomarker suppression.</p>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center max-w-3xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-genetics-dark mb-4">The Future: Synergy with Glymphatic Therapies</h2>
+            <p class="text-gray-700 leading-relaxed bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                While RNAi therapies like ALN-SNCA stop the <span
+                    class="font-bold text-genetics-fuchsia">production</span> of new toxic proteins, they do not clear
+                existing plaques. The ultimate therapeutic paradigm may involve combining RNAi (to close the faucet)
+                with <a href="possible_interventions.html" class="font-bold text-genetics-purple underline hover:text-genetics-fuchsia">glymphatic enhancers or focused sleep therapies</a> (to drain the sink), effectively halting and
+                potentially reversing synucleinopathy progression in patients identified during the <a href="index.html#phenoconversion" class="font-bold text-genetics-purple underline hover:text-genetics-fuchsia">prodromal RBD phase</a>.
+            </p>
+        </section>
+
+        <section class="max-w-5xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-genetics-dark mb-6 text-center">Continue Reading</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="index.html" class="block p-6 rounded-xl border-2 border-genetics-blue hover:bg-genetics-blue hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-genetics-fuchsia group-hover:text-white mb-2">Page 1 of 3 · Background</div>
+                    <h3 class="text-xl font-bold mb-2 text-genetics-dark group-hover:text-white">Sleep, Glymphatics & RBD</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">Why this trial matters: the sleep-stage mechanics that allow alpha-synuclein to build up in the first place, and why iRBD is the prime intervention window.</p>
+                </a>
+                <a href="possible_interventions.html" class="block p-6 rounded-xl border-2 border-genetics-purple hover:bg-genetics-purple hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-genetics-fuchsia group-hover:text-white mb-2">Page 2 of 3 · Pipeline</div>
+                    <h3 class="text-xl font-bold mb-2 text-genetics-dark group-hover:text-white">Treatment Pipeline</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">See how ALN-SNCA fits alongside Melatonin, Carvedilol, Lateral Posture, Blarcamesine and Acoustic PTAS in the broader therapeutic landscape.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8 text-center">
+                <p class="text-xs text-gray-400 max-w-2xl mx-auto">
+            Disclaimer: This site is for educational and informational purposes only. It is not medical advice and should not be used to diagnose, treat, prevent, or make medication or trial-participation decisions. Please consult a qualified clinician for personal medical guidance.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 justify-center text-sm">
+            <a href="index.html" class="text-genetics-purple hover:text-genetics-fuchsia transition-colors">Overview</a>
+            <span class="text-gray-300">·</span>
+            <a href="possible_interventions.html" class="text-genetics-purple hover:text-genetics-fuchsia transition-colors">Treatment Pipeline</a>
+            <span class="text-gray-300">·</span>
+            <a href="NCT07216066.html" class="text-genetics-purple hover:text-genetics-fuchsia transition-colors">Trial Spotlight (NCT07216066)</a>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-3 justify-center text-xs">
+            <span class="text-gray-400">Other deep dives:</span>
+            <a href="melatonin.html" class="text-genetics-purple hover:text-genetics-fuchsia transition-colors">Melatonin</a>
+            <span class="text-gray-300">·</span>
+            <a href="carvedilol.html" class="text-genetics-purple hover:text-genetics-fuchsia transition-colors">Carvedilol</a>
+            <span class="text-gray-300">·</span>
+            <a href="acx_02.html" class="text-genetics-purple hover:text-genetics-fuchsia transition-colors">ACX-02</a>
+            <span class="text-gray-300">·</span>
+            <a href="lateral_posture.html" class="text-genetics-purple hover:text-genetics-fuchsia transition-colors">Lateral Posture</a>
+            <span class="text-gray-300">·</span>
+            <a href="blarcamesine.html" class="text-genetics-purple hover:text-genetics-fuchsia transition-colors">Blarcamesine</a>
+            <span class="text-gray-300">·</span>
+            <a href="acoustic_ptas.html" class="text-genetics-purple hover:text-genetics-fuchsia transition-colors">Acoustic PTAS</a>
+            <span class="text-gray-300">·</span>
+            <a href="compound_x.html" class="text-genetics-purple hover:text-genetics-fuchsia transition-colors">Compound X</a>
+        </div>
+    </footer>
+
+    <script>
+        const processLabels = (labels) => {
+            return labels.map(label => {
+                if (typeof label !== 'string' || label.length <= 16) return label;
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = words[0];
+                for (let i = 1; i < words.length; i++) {
+                    if (currentLine.length + 1 + words[i].length <= 16) {
+                        currentLine += ' ' + words[i];
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            });
+        };
+
+        const commonTooltip = {
+            callbacks: {
+                title: function (tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        Chart.defaults.font.family = "'Outfit', sans-serif";
+        Chart.defaults.color = '#4B5563';
+
+        const ctxKnockdown = document.getElementById('knockdownChart').getContext('2d');
+        new Chart(ctxKnockdown, {
+            type: 'line',
+            data: {
+                labels: ['Baseline', 'Week 4', 'Week 8', 'Week 12', 'Week 16', 'Week 20', 'Week 24'],
+                datasets: [
+                    {
+                        label: 'Placebo Cohort',
+                        data: [100, 98, 102, 99, 101, 100, 99],
+                        borderColor: '#9CA3AF',
+                        backgroundColor: 'rgba(156, 163, 175, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Low Dose (Estimated)',
+                        data: [100, 80, 65, 55, 50, 52, 55],
+                        borderColor: '#3B82F6',
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'High Dose (Estimated target)',
+                        data: [100, 60, 35, 20, 15, 12, 10],
+                        borderColor: '#7C3AED',
+                        backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: commonTooltip
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 110,
+                        title: { display: true, text: 'CSF Alpha-Synuclein (% of Baseline)', font: { weight: 'bold' } }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        const ctxCohort = document.getElementById('cohortChart').getContext('2d');
+        new Chart(ctxCohort, {
+            type: 'doughnut',
+            data: {
+                labels: processLabels(['Part A: Healthy Adult Volunteers', 'Part B: Early Parkinson\'s Patients', 'Placebo Control Group']),
+                datasets: [{
+                    data: [40, 40, 20],
+                    backgroundColor: ['#3B82F6', '#D946EF', '#4B5563'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%',
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { color: '#F3E8FF' }
+                    },
+                    tooltip: commonTooltip
+                }
+            }
+        });
+
+        const ctxTimeline = document.getElementById('timelineChart').getContext('2d');
+        new Chart(ctxTimeline, {
+            type: 'bar',
+            data: {
+                labels: processLabels(['Adverse Event Monitoring', 'Vital Signs & ECGs', 'CSF Biomarker (a-Syn) Levels', 'Plasma Pharmacokinetics']),
+                datasets: [{
+                    label: 'Monitoring Duration (Weeks)',
+                    data: [24, 24, 16, 8],
+                    backgroundColor: ['#D946EF', '#7C3AED', '#3B82F6', '#14B8A6'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltip
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 26,
+                        grid: { color: 'rgba(255,255,255,0.1)' },
+                        ticks: { color: '#F3E8FF' },
+                        title: { display: true, text: 'Weeks Post-Dose', color: '#F3E8FF' }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: '#F3E8FF', font: { size: 11 } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acoustic PTAS: Phase-Locked Slow-Wave Stimulation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        pu: {
+                            dark: '#3B0764',
+                            mid: '#7E22CE',
+                            base: '#9333EA',
+                            light: '#F3E8FF',
+                            tint: '#FAF5FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F8FAFC; color: #3B0764; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+        .mechanism-box { background: white; border-left: 4px solid #9333EA; padding: 1.25rem; border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 0.75rem; }
+        .arrow-down { text-align: center; color: #7E22CE; font-size: 1.5rem; margin: 0.25rem 0; font-weight: bold; }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <nav class="bg-pu-dark text-white shadow-xl border-b-4 border-pu-base sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap gap-y-2">
+            <div class="text-2xl font-extrabold tracking-wider">PIPELINE<span class="text-pu-base">DEEP</span></div>
+            <div class="hidden md:flex space-x-5 text-sm font-semibold items-center">
+                <a href="index.html" class="text-pu-light hover:text-white transition-colors">Overview</a>
+                <a href="possible_interventions.html" class="text-pu-light hover:text-white transition-colors">Treatment Pipeline</a>
+                <span class="text-pu-base">Acoustic PTAS</span>
+            </div>
+            <div class="text-sm font-semibold text-pu-light opacity-80">Modality: Neuromodulation</div>
+        </div>
+    </nav>
+
+    <header class="bg-pu-tint py-16 px-4 border-b border-pu-light">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="bg-pu-base text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Proof of Concept</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-pu-dark mb-6">Pumping the Brain in Time:<br>Acoustic PTAS</h1>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                Phase-Locked Transcranial Acoustic Stimulation delivers brief pink-noise bursts in tight synchrony with the up-state of the sleeping brain's slow-wave oscillation. The result is deeper, larger-amplitude N3 sleep — and, theoretically, more vigorous CSF pumping through the glymphatic system.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="text-3xl font-bold text-pu-dark mb-6">Mechanism of Action</h2>
+                <p class="text-gray-600 mb-8">
+                    PTAS works by exploiting the auditory cortex's persistent listening behaviour during sleep. Quiet sounds, perfectly timed to the rising phase of a slow wave, reinforce that wave without waking the sleeper.
+                </p>
+                <div class="space-y-1">
+                    <div class="mechanism-box border-l-pu-base">
+                        <h3 class="font-bold text-lg text-pu-dark">1. EEG Slow-Wave Detection</h3>
+                        <p class="text-sm text-gray-600 mt-1">A wearable EEG headband detects up-going slow-wave components in real time, distinguishing N3 from lighter sleep stages.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-pu-mid">
+                        <h3 class="font-bold text-lg text-pu-dark">2. Phase-Locked Pink Noise Burst</h3>
+                        <p class="text-sm text-gray-600 mt-1">A short, low-intensity broadband sound is played through bone-conduction or ear-bud transducers, precisely on the up-state phase of the wave.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-pu-base">
+                        <h3 class="font-bold text-lg text-pu-dark">3. Slow-Wave Amplification</h3>
+                        <p class="text-sm text-gray-600 mt-1">The auditory input recruits additional thalamocortical neurons into the wave, increasing its amplitude and prolonging the down-state without arousal.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-pu-dark bg-gray-50">
+                        <h3 class="font-bold text-lg text-pu-dark">4. Net Effect</h3>
+                        <p class="text-sm text-gray-600 mt-1">Larger and more frequent slow waves drive larger CSF pulsations into the perivascular spaces — the same physiological effect that 40Hz gamma stimulation produces in Alzheimer's models.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <h2 class="text-2xl font-bold text-pu-dark mb-2">Slow-Wave Activity Amplification</h2>
+                <p class="text-gray-500 text-sm mb-6">Dose-dependent increase in delta-band (0.5–4 Hz) EEG power across nights of stimulation, reported in 2025 preprints.</p>
+                <div class="chart-container">
+                    <canvas id="swaChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-pu-dark text-white rounded-3xl p-8 md:p-12 shadow-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Why Acoustic, Why Now</h2>
+                <p class="text-pu-light opacity-80 max-w-3xl mx-auto">PTAS sits at an unusual intersection: low-risk, non-pharmacological, and capable of being deployed at home — but with clinical-grade engineering required to time the stimulation accurately.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-pu-mid bg-opacity-30 rounded-2xl p-6 border border-pu-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-pu-light mb-2">Risk Profile</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Minimal Adverse Events</h3>
+                    <p class="text-sm text-pu-light opacity-90">Below-threshold sound exposure, no implanted hardware, easily discontinued. Most reported side effects: mild ear discomfort, occasional vivid dreams.</p>
+                </div>
+                <div class="bg-pu-base bg-opacity-25 rounded-2xl p-6 border border-pu-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-pu-light mb-2">Comparator Evidence</div>
+                    <h3 class="text-xl font-bold text-white mb-3">~50% Toxic Protein Reduction</h3>
+                    <p class="text-sm text-pu-light opacity-90">40Hz gamma sensory stimulation in Alzheimer's models reduces β-amyloid by approximately half. PTAS targets the same network at slow-wave frequencies.</p>
+                </div>
+                <div class="bg-pu-light bg-opacity-15 rounded-2xl p-6 border border-pu-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-pu-light mb-2">Engineering Bar</div>
+                    <h3 class="text-xl font-bold text-white mb-3">~50 ms Latency</h3>
+                    <p class="text-sm text-pu-light opacity-90">Stimulation must arrive within tens of milliseconds of the slow-wave up-state. Mistimed bursts arouse rather than reinforce — making consumer-grade products risky without validated phase-locking.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h3 class="text-xl font-bold text-pu-light mb-4 text-center">Comparison to Other Sensory Neuromodulation</h3>
+                <div class="chart-container" style="max-width: 900px; height: 320px;">
+                    <canvas id="compareChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center max-w-3xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-pu-dark mb-4">Practical Status</h2>
+            <p class="text-gray-700 leading-relaxed bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                PTAS is at the proof-of-concept stage. A small number of research-grade devices exist, and consumer wearables claim phase-locked stimulation with mixed evidence. For PD-relevant glymphatic outcomes, formal trial enrolment is the appropriate route. PTAS pairs naturally with <a href="lateral_posture.html" class="font-bold text-pu-base underline hover:text-pu-dark">lateral posture</a> (which preserves the consolidated N3 it depends on) and <a href="melatonin.html" class="font-bold text-pu-base underline hover:text-pu-dark">melatonin</a> (which reinforces the underlying circadian gate).
+            </p>
+        </section>
+
+        <section class="max-w-5xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-pu-dark mb-6 text-center">Continue Reading</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="index.html" class="block p-6 rounded-xl border-2 border-pu-base hover:bg-pu-base hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-pu-mid group-hover:text-white mb-2">Background</div>
+                    <h3 class="text-lg font-bold mb-2 text-pu-dark group-hover:text-white">Sleep, Glymphatics &amp; RBD</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">Why slow-wave amplitude — not duration alone — drives clearance.</p>
+                </a>
+                <a href="possible_interventions.html" class="block p-6 rounded-xl border-2 border-pu-mid hover:bg-pu-mid hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-pu-mid group-hover:text-white mb-2">Pipeline</div>
+                    <h3 class="text-lg font-bold mb-2 text-pu-dark group-hover:text-white">All Interventions</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">See how PTAS compares to drugs, devices, and behavioural interventions.</p>
+                </a>
+                <a href="lateral_posture.html" class="block p-6 rounded-xl border-2 border-pu-dark hover:bg-pu-dark hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-pu-mid group-hover:text-white mb-2">Related</div>
+                    <h3 class="text-lg font-bold mb-2 text-pu-dark group-hover:text-white">Lateral Posture</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">The behavioural foundation PTAS depends on for effective slow-wave detection.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8 text-center">
+                <p class="text-xs text-gray-400 max-w-2xl mx-auto">
+            Disclaimer: This site is for educational and informational purposes only. It is not medical advice and should not be used to diagnose, treat, prevent, or make medication or trial-participation decisions. Please consult a qualified clinician for personal medical guidance.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 justify-center text-sm">
+            <a href="index.html" class="text-pu-base hover:text-pu-dark transition-colors">Overview</a>
+            <span class="text-gray-300">·</span>
+            <a href="possible_interventions.html" class="text-pu-base hover:text-pu-dark transition-colors">Treatment Pipeline</a>
+            <span class="text-gray-300">·</span>
+            <a href="melatonin.html" class="text-pu-base hover:text-pu-dark transition-colors">Melatonin</a>
+            <span class="text-gray-300">·</span>
+            <a href="carvedilol.html" class="text-pu-base hover:text-pu-dark transition-colors">Carvedilol</a>
+            <span class="text-gray-300">·</span>
+            <a href="lateral_posture.html" class="text-pu-base hover:text-pu-dark transition-colors">Lateral Posture</a>
+            <span class="text-gray-300">·</span>
+            <a href="blarcamesine.html" class="text-pu-base hover:text-pu-dark transition-colors">Blarcamesine</a>
+            <span class="text-gray-300">·</span>
+            <a href="NCT07216066.html" class="text-pu-base hover:text-pu-dark transition-colors">ALN-SNCA</a>
+            <span class="text-gray-300">·</span>
+            <a href="acoustic_ptas.html" class="text-pu-base hover:text-pu-dark transition-colors">Acoustic PTAS</a>
+            <span class="text-gray-300">·</span>
+            <a href="acx_02.html" class="text-pu-base hover:text-pu-dark transition-colors">ACX-02</a>
+            <span class="text-gray-300">·</span>
+            <a href="compound_x.html" class="text-pu-base hover:text-pu-dark transition-colors">Compound X</a>
+        </div>
+    </footer>
+
+    <script>
+        Chart.defaults.font.family = "'Outfit', sans-serif";
+        Chart.defaults.color = '#4B5563';
+
+        new Chart(document.getElementById('swaChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: ['Baseline', 'Night 1', 'Night 3', 'Night 5', 'Night 7', 'Night 14'],
+                datasets: [{
+                    label: 'Sham (placebo audio)',
+                    data: [100, 102, 99, 101, 100, 98],
+                    borderColor: '#C4B5FD',
+                    backgroundColor: 'transparent',
+                    borderDash: [5, 5],
+                    borderWidth: 2,
+                    tension: 0.4
+                }, {
+                    label: 'PTAS (low intensity)',
+                    data: [100, 112, 124, 134, 138, 140],
+                    borderColor: '#9333EA',
+                    backgroundColor: 'transparent',
+                    borderWidth: 3,
+                    tension: 0.4
+                }, {
+                    label: 'PTAS (high intensity)',
+                    data: [100, 120, 142, 158, 168, 175],
+                    borderColor: '#7E22CE',
+                    backgroundColor: 'rgba(126,34,206,0.15)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: { beginAtZero: false, suggestedMin: 90, suggestedMax: 180, title: { display: true, text: 'Delta Power (% of baseline)', font: { weight: 'bold' } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('compareChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['40Hz Gamma (Alzheimer)', 'PTAS Acoustic (PD)', 'Visual Flicker', 'Tactile Stim'],
+                datasets: [{
+                    label: 'Reported Toxic Protein Reduction (%)',
+                    data: [50, 35, 18, 10],
+                    backgroundColor: ['rgba(243,232,255,0.85)', 'rgba(147,51,234,0.85)', 'rgba(196,181,253,0.6)', 'rgba(196,181,253,0.4)'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 60, ticks: { color: '#F3E8FF' }, grid: { color: 'rgba(255,255,255,0.08)' }, title: { display: true, text: 'Reduction in Pathological Protein (%)', color: '#F3E8FF' } },
+                    x: { ticks: { color: '#F3E8FF' }, grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

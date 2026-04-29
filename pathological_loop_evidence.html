@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence for the Pathological Feedback Loop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#1E3A8A',
+                            teal: '#14B8A6',
+                            orange: '#F97316',
+                            yellow: '#EAB308',
+                            light: '#F8FAFC',
+                            blue: '#0EA5E9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-brand-light text-brand-dark font-sans antialiased">
+    <header class="bg-brand-dark text-white sticky top-0 z-50 shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <a href="index.html" class="text-lg font-extrabold tracking-tight hover:text-brand-teal transition-colors">&larr; NeuroSleep Analytics</a>
+            <div class="flex flex-wrap gap-4 text-sm font-semibold justify-center">
+                <a href="index.html#cycle" class="hover:text-brand-teal transition-colors">Pathological Loop</a>
+                <a href="possible_interventions.html" class="hover:text-brand-teal transition-colors">Treatment Pipeline</a>
+                <a href="NCT07216066.html" class="hover:text-brand-teal transition-colors">Trial Spotlight</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 space-y-12">
+        <section class="max-w-4xl mx-auto text-center">
+            <p class="text-sm font-bold uppercase tracking-widest text-brand-orange mb-4">Evidence page</p>
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">Evidence Supporting the Loop From Sleep Disruption to Parkinsonian Neurodegeneration</h1>
+            <p class="text-lg text-gray-700 leading-relaxed">
+                The loop is best treated as a mechanistic hypothesis, not a single proven causal chain in humans.
+                The case is strongest where multiple lines of evidence converge: sleep state regulates clearance,
+                glymphatic markers are abnormal in possible RBD and Parkinson's disease, glymphatic suppression worsens
+                alpha-synuclein handling in models, and alpha-synuclein pathology can drive Parkinson-like degeneration.
+            </p>
+        </section>
+
+        <section class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold mb-6">Evidence Map</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+                <a href="#stage-2" class="rounded-lg border-2 border-brand-orange p-4 hover:bg-brand-orange hover:text-white transition-colors">
+                    <div class="text-xs font-bold uppercase tracking-wider mb-2">Stage 2</div>
+                    <p class="font-bold">Sleep fragmentation and loss of deep sleep</p>
+                </a>
+                <a href="#stage-3" class="rounded-lg border-2 border-brand-teal p-4 hover:bg-brand-teal hover:text-white transition-colors">
+                    <div class="text-xs font-bold uppercase tracking-wider mb-2">Stage 3</div>
+                    <p class="font-bold">Impaired glymphatic CSF flow</p>
+                </a>
+                <a href="#stage-4" class="rounded-lg border-2 border-brand-blue p-4 hover:bg-brand-blue hover:text-white transition-colors">
+                    <div class="text-xs font-bold uppercase tracking-wider mb-2">Stage 4</div>
+                    <p class="font-bold">Alpha-synuclein accumulation</p>
+                </a>
+                <a href="#stage-5" class="rounded-lg border-2 border-brand-yellow p-4 hover:bg-brand-yellow transition-colors">
+                    <div class="text-xs font-bold uppercase tracking-wider mb-2">Stage 5</div>
+                    <p class="font-bold">Progressive neurodegeneration</p>
+                </a>
+            </div>
+        </section>
+
+        <section id="stage-2" class="bg-white rounded-xl shadow-lg p-8">
+            <div class="flex items-start gap-4">
+                <div class="bg-brand-orange text-white rounded-lg px-4 py-3 font-extrabold">2</div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-3">RBD and prodromal synucleinopathy disturb sleep regulation</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        RBD is defined by loss of normal REM atonia and dream-enactment behavior, but isolated RBD is
+                        also widely treated as a prodromal alpha-synucleinopathy. Large cohort and review evidence places
+                        RBD in the same disease spectrum as Parkinson's disease, dementia with Lewy bodies, and multiple
+                        system atrophy. This supports stage 2 as more than a nuisance symptom: it is a marker that sleep
+                        circuitry is already affected by disease biology.
+                    </p>
+                    <div class="bg-brand-light rounded-lg p-5">
+                        <h3 class="font-bold mb-2">Key evidence</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                            <li>A Mayo Clinic review reports that RBD often precedes overt motor, cognitive, or autonomic impairment by years to decades and is highly associated with synucleinopathy neurodegeneration.</li>
+                            <li>A multicentre iRBD cohort found a high annual phenoconversion rate to parkinsonism or dementia, and REM atonia loss itself predicted phenoconversion.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stage-3" class="bg-white rounded-xl shadow-lg p-8">
+            <div class="flex items-start gap-4">
+                <div class="bg-brand-teal text-white rounded-lg px-4 py-3 font-extrabold">3</div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-3">Deep sleep is a major gate for glymphatic exchange</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        The sleep-to-glymphatic step is one of the better supported links in the chain. In animal work,
+                        natural sleep increased interstitial space and convective CSF-interstitial exchange, with faster
+                        clearance of soluble waste. Human and translational reviews similarly connect sleep disruption
+                        with CSF circulation and glymphatic exchange, although direct measurement in humans remains
+                        technically difficult.
+                    </p>
+                    <div class="bg-brand-light rounded-lg p-5">
+                        <h3 class="font-bold mb-2">Key evidence</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                            <li>Xie et al. showed in mice that sleep or anesthesia increased interstitial space by about 60% and increased CSF-interstitial exchange.</li>
+                            <li>A systematic review of sleep, CSF, and the glymphatic system concluded that current models link sleep disturbance with altered CSF circulation and glymphatic exchange.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stage-4" class="bg-white rounded-xl shadow-lg p-8">
+            <div class="flex items-start gap-4">
+                <div class="bg-brand-blue text-white rounded-lg px-4 py-3 font-extrabold">4</div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-3">Impaired glymphatic function is linked to alpha-synuclein handling</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Human imaging work using DTI-ALPS found lower glymphatic-function markers in possible RBD and
+                        Parkinson's disease than in healthy controls. Experimental work strengthens the biological
+                        plausibility: when glymphatic function is suppressed through AQP4 deficiency or pharmacological
+                        manipulation, alpha-synuclein clearance falls and alpha-synuclein accumulation worsens.
+                    </p>
+                    <div class="bg-brand-light rounded-lg p-5">
+                        <h3 class="font-bold mb-2">Key evidence</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                            <li>Si et al. reported lower ALPS index in Parkinson's disease and possible RBD groups compared with healthy controls, with lower ALPS index correlating with clinical severity measures.</li>
+                            <li>Zhang et al. found that suppressing glymphatic function reduced clearance of injected alpha-synuclein, while AQP4 deficiency accelerated accumulation and PD-like symptoms in an alpha-synuclein model.</li>
+                            <li>Wang et al. found sleep disorders associated with decreased CSF alpha-synuclein in prodromal and early Parkinson's disease cohorts.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stage-5" class="bg-white rounded-xl shadow-lg p-8">
+            <div class="flex items-start gap-4">
+                <div class="bg-brand-yellow text-brand-dark rounded-lg px-4 py-3 font-extrabold">5</div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-3">Alpha-synuclein pathology can propagate and drive Parkinson-like degeneration</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        The final step is supported by neuropathology, human cohort progression, and animal models.
+                        Alpha-synuclein is the main protein in Lewy bodies and Lewy neurites, and seeded pathological
+                        alpha-synuclein can spread through connected neural regions. In a non-transgenic mouse model,
+                        alpha-synuclein fibrils induced Lewy-like pathology, progressive loss of substantia nigra
+                        dopamine neurons, reduced dopamine, and motor deficits.
+                    </p>
+                    <div class="bg-brand-light rounded-lg p-5">
+                        <h3 class="font-bold mb-2">Key evidence</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                            <li>Luk et al. established a mechanistic link between pathological alpha-synuclein transmission and cardinal Parkinson-like features in mice.</li>
+                            <li>Postuma et al. followed 1,280 polysomnography-confirmed iRBD patients and documented conversion to overt neurodegenerative disease at 6.3% per year, reaching 73.5% after 12 years.</li>
+                            <li>Reviews of alpha-synuclein transmission describe convergent evidence for cell-to-cell spread and subsequent neuronal dysfunction and degeneration.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-brand-dark text-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold mb-4">What the Evidence Does and Does Not Prove</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-bold text-brand-teal mb-2">Supports</h3>
+                    <p class="text-brand-light leading-relaxed">
+                        The stages are biologically coherent, each edge has independent support, and human imaging plus
+                        cohort data are directionally consistent with a feedback model.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-brand-orange mb-2">Still uncertain</h3>
+                    <p class="text-brand-light leading-relaxed">
+                        Human studies have not yet proven that improving glymphatic flow in iRBD prevents Parkinson's
+                        disease. The loop should be presented as a plausible intervention hypothesis, not settled fact.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold mb-6">Sources</h2>
+            <ol class="list-decimal pl-5 text-gray-700 space-y-3">
+                <li><a class="text-brand-teal font-semibold underline" href="https://pubmed.ncbi.nlm.nih.gov/28513079/">St Louis et al., REM Sleep Behavior Disorder in Parkinson's Disease and Other Synucleinopathies</a>.</li>
+                <li><a class="text-brand-teal font-semibold underline" href="https://pubmed.ncbi.nlm.nih.gov/30789229/">Postuma et al., Risk and predictors of dementia and parkinsonism in idiopathic REM sleep behaviour disorder</a>.</li>
+                <li><a class="text-brand-teal font-semibold underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3880190/">Xie et al., Sleep Drives Metabolite Clearance from the Adult Brain</a>.</li>
+                <li><a class="text-brand-teal font-semibold underline" href="https://pubmed.ncbi.nlm.nih.gov/34902819/">Chong et al., Sleep, cerebrospinal fluid, and the glymphatic system: A systematic review</a>.</li>
+                <li><a class="text-brand-teal font-semibold underline" href="https://pubmed.ncbi.nlm.nih.gov/35487930/">Si et al., Neuroimaging evidence of glymphatic system dysfunction in possible REM sleep behavior disorder and Parkinson's disease</a>.</li>
+                <li><a class="text-brand-teal font-semibold underline" href="https://pubmed.ncbi.nlm.nih.gov/36637746/">Zhang et al., Interaction Between the Glymphatic System and Alpha-Synuclein in Parkinson's Disease</a>.</li>
+                <li><a class="text-brand-teal font-semibold underline" href="https://pubmed.ncbi.nlm.nih.gov/34605986/">Wang et al., Associations of sleep disorders with cerebrospinal fluid alpha-synuclein in prodromal and early Parkinson's disease</a>.</li>
+                <li><a class="text-brand-teal font-semibold underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3552321/">Luk et al., Pathological Alpha-Synuclein Transmission Initiates Parkinson-like Neurodegeneration in Non-transgenic Mice</a>.</li>
+                <li><a class="text-brand-teal font-semibold underline" href="https://pubmed.ncbi.nlm.nih.gov/31170426/">Goedert et al., Alpha-synuclein pathology in Parkinson's disease and related alpha-synucleinopathies</a>.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="bg-brand-dark text-white py-8 text-center">
+        <p class="text-sm opacity-75 max-w-3xl mx-auto px-4">
+            Disclaimer: This site is for educational and informational purposes only. It is not medical advice and should not be used to diagnose, treat, prevent, or make medication or trial-participation decisions. Please consult a qualified clinician for personal medical guidance.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 justify-center text-sm">
+            <a href="index.html" class="text-brand-teal hover:text-white transition-colors">Overview</a>
+            <span class="opacity-50">·</span>
+            <a href="possible_interventions.html" class="text-brand-teal hover:text-white transition-colors">Treatment Pipeline</a>
+            <span class="opacity-50">·</span>
+            <a href="NCT07216066.html" class="text-brand-teal hover:text-white transition-colors">Trial Spotlight (NCT07216066)</a>
+        </div>
+    </footer>
+</body>
+
+</html>

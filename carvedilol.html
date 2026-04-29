@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carvedilol: Adrenergic Suppression for Glymphatic Expansion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        ind: {
+                            dark: '#1E1B4B',
+                            mid: '#3730A3',
+                            base: '#4F46E5',
+                            light: '#E0E7FF',
+                            tint: '#EEF2FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F8FAFC; color: #1E1B4B; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+        .mechanism-box { background: white; border-left: 4px solid #4F46E5; padding: 1.25rem; border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 0.75rem; }
+        .arrow-down { text-align: center; color: #3730A3; font-size: 1.5rem; margin: 0.25rem 0; font-weight: bold; }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <nav class="bg-ind-dark text-white shadow-xl border-b-4 border-ind-base sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap gap-y-2">
+            <div class="text-2xl font-extrabold tracking-wider">PIPELINE<span class="text-ind-base">DEEP</span></div>
+            <div class="hidden md:flex space-x-5 text-sm font-semibold items-center">
+                <a href="index.html" class="text-ind-light hover:text-white transition-colors">Overview</a>
+                <a href="possible_interventions.html" class="text-ind-light hover:text-white transition-colors">Treatment Pipeline</a>
+                <span class="text-ind-base">Carvedilol</span>
+            </div>
+            <div class="text-sm font-semibold text-ind-light opacity-80">Trials: NCT03576664 / NCT07432997</div>
+        </div>
+    </nav>
+
+    <header class="bg-ind-tint py-16 px-4 border-b border-ind-light">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="bg-ind-base text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Phase 2 Clinical Trial</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-ind-dark mb-6">Tricking the Brain to Drain:<br>Carvedilol &amp; Interstitial Expansion</h1>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                Carvedilol — a non-selective beta blocker with alpha-1 antagonism — is being repurposed for an unexpected role: pharmacologically expanding brain interstitial space to amplify glymphatic clearance during daytime naps and consolidated sleep.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="text-3xl font-bold text-ind-dark mb-6">Mechanism of Action</h2>
+                <p class="text-gray-600 mb-8">
+                    The premise rests on a striking observation: extracellular space in the brain expands roughly 60% during slow-wave sleep, driven primarily by a fall in central noradrenergic tone. Carvedilol simulates that fall pharmacologically.
+                </p>
+                <div class="space-y-1">
+                    <div class="mechanism-box border-l-ind-base">
+                        <h3 class="font-bold text-lg text-ind-dark">1. Beta-1/Beta-2 &amp; Alpha-1 Blockade</h3>
+                        <p class="text-sm text-gray-600 mt-1">Carvedilol crosses the blood-brain barrier and antagonises noradrenergic receptors centrally, suppressing the locus-coeruleus-driven arousal tone that normally keeps interstitial space compressed during wake.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-ind-mid">
+                        <h3 class="font-bold text-lg text-ind-dark">2. Astrocyte Volume Modulation</h3>
+                        <p class="text-sm text-gray-600 mt-1">With noradrenergic signalling reduced, astrocytic processes retract, opening up perivascular and interstitial channels. The brain functionally enters a "sleep-like" extracellular geometry while the patient remains awake or napping.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-ind-base">
+                        <h3 class="font-bold text-lg text-ind-dark">3. Amplified CSF Pulsation</h3>
+                        <p class="text-sm text-gray-600 mt-1">The wider channels combined with intact arterial pulsation drive markedly increased CSF in-and-out flow, visible as larger oscillatory signals on resting-state fMRI.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-ind-dark bg-gray-50">
+                        <h3 class="font-bold text-lg text-ind-dark">4. Net Effect</h3>
+                        <p class="text-sm text-gray-600 mt-1">A "glymphatic window" that can be opened during a one-hour nap, theoretically clearing alpha-synuclein and other waste even when overnight sleep architecture is fragmented.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <h2 class="text-2xl font-bold text-ind-dark mb-2">Interstitial Space Expansion (Modelled)</h2>
+                <p class="text-gray-500 text-sm mb-6">Estimated extracellular volume fraction during wakefulness, natural slow-wave sleep, and a Carvedilol-induced "engineered sleep" nap.</p>
+                <div class="chart-container">
+                    <canvas id="expansionChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-ind-dark text-white rounded-3xl p-8 md:p-12 shadow-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Trial Landscape</h2>
+                <p class="text-ind-light opacity-80 max-w-3xl mx-auto">Two complementary studies are evaluating Carvedilol in this novel "neuro-pharmacological glymphatic enhancer" indication.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-ind-mid bg-opacity-30 rounded-2xl p-6 border border-ind-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-ind-light mb-2">NCT03576664</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Mechanistic / Imaging Study</h3>
+                    <ul class="text-sm text-ind-light space-y-2 list-disc list-inside opacity-90">
+                        <li>fMRI quantification of CSF pulsation amplitude pre/post Carvedilol.</li>
+                        <li>Healthy adults &amp; early-PD cohorts.</li>
+                        <li>Primary endpoint: change in 4th-ventricle CSF flow signal during induced naps.</li>
+                    </ul>
+                </div>
+                <div class="bg-ind-base bg-opacity-20 rounded-2xl p-6 border border-ind-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-ind-light mb-2">NCT07432997</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Clinical Outcomes Study</h3>
+                    <ul class="text-sm text-ind-light space-y-2 list-disc list-inside opacity-90">
+                        <li>Phase 2 in iRBD &amp; early-PD.</li>
+                        <li>Endpoints: CSF α-synuclein, DTI-ALPS index, MDS-UPDRS over 12 months.</li>
+                        <li>Daily low-dose Carvedilol with structured afternoon-nap protocol.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h3 class="text-xl font-bold text-ind-light mb-4 text-center">CSF Pulsation Amplitude (fMRI signal)</h3>
+                <div class="chart-container" style="max-width: 900px; height: 320px;">
+                    <canvas id="pulsationChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center max-w-3xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-ind-dark mb-4">Cautions &amp; Practical Notes</h2>
+            <p class="text-gray-700 leading-relaxed bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                Carvedilol is an established cardiac drug, so its safety profile is well-characterised — but bradycardia, orthostatic hypotension, and bronchospasm in asthmatics are real concerns, especially in the older adults most affected by iRBD. It is <em>not</em> a self-prescribable glymphatic supplement; the trials use carefully titrated low doses with monitored nap protocols. The intervention pairs naturally with <a href="lateral_posture.html" class="font-bold text-ind-base underline hover:text-ind-dark">lateral sleep posture</a> (to avoid postural hypotension) and <a href="acoustic_ptas.html" class="font-bold text-ind-base underline hover:text-ind-dark">acoustic stimulation</a> (to deepen the engineered nap).
+            </p>
+        </section>
+
+        <section class="max-w-5xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-ind-dark mb-6 text-center">Continue Reading</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="index.html" class="block p-6 rounded-xl border-2 border-ind-base hover:bg-ind-base hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-ind-mid group-hover:text-white mb-2">Background</div>
+                    <h3 class="text-lg font-bold mb-2 text-ind-dark group-hover:text-white">Sleep, Glymphatics &amp; RBD</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">Why interstitial expansion during sleep is the central physiological lever.</p>
+                </a>
+                <a href="possible_interventions.html" class="block p-6 rounded-xl border-2 border-ind-mid hover:bg-ind-mid hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-ind-mid group-hover:text-white mb-2">Pipeline</div>
+                    <h3 class="text-lg font-bold mb-2 text-ind-dark group-hover:text-white">All Interventions</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">Where Carvedilol sits among the six modalities under investigation.</p>
+                </a>
+                <a href="acoustic_ptas.html" class="block p-6 rounded-xl border-2 border-ind-dark hover:bg-ind-dark hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-ind-mid group-hover:text-white mb-2">Related</div>
+                    <h3 class="text-lg font-bold mb-2 text-ind-dark group-hover:text-white">Acoustic PTAS</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">A non-pharmacological complement that deepens the same engineered nap.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8 text-center">
+                <p class="text-xs text-gray-400 max-w-2xl mx-auto">
+            Disclaimer: This site is for educational and informational purposes only. It is not medical advice and should not be used to diagnose, treat, prevent, or make medication or trial-participation decisions. Please consult a qualified clinician for personal medical guidance.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 justify-center text-sm">
+            <a href="index.html" class="text-ind-base hover:text-ind-dark transition-colors">Overview</a>
+            <span class="text-gray-300">·</span>
+            <a href="possible_interventions.html" class="text-ind-base hover:text-ind-dark transition-colors">Treatment Pipeline</a>
+            <span class="text-gray-300">·</span>
+            <a href="melatonin.html" class="text-ind-base hover:text-ind-dark transition-colors">Melatonin</a>
+            <span class="text-gray-300">·</span>
+            <a href="carvedilol.html" class="text-ind-base hover:text-ind-dark transition-colors">Carvedilol</a>
+            <span class="text-gray-300">·</span>
+            <a href="lateral_posture.html" class="text-ind-base hover:text-ind-dark transition-colors">Lateral Posture</a>
+            <span class="text-gray-300">·</span>
+            <a href="blarcamesine.html" class="text-ind-base hover:text-ind-dark transition-colors">Blarcamesine</a>
+            <span class="text-gray-300">·</span>
+            <a href="NCT07216066.html" class="text-ind-base hover:text-ind-dark transition-colors">ALN-SNCA</a>
+            <span class="text-gray-300">·</span>
+            <a href="acoustic_ptas.html" class="text-ind-base hover:text-ind-dark transition-colors">Acoustic PTAS</a>
+            <span class="text-gray-300">·</span>
+            <a href="acx_02.html" class="text-ind-base hover:text-ind-dark transition-colors">ACX-02</a>
+            <span class="text-gray-300">·</span>
+            <a href="compound_x.html" class="text-ind-base hover:text-ind-dark transition-colors">Compound X</a>
+        </div>
+    </footer>
+
+    <script>
+        Chart.defaults.font.family = "'Outfit', sans-serif";
+        Chart.defaults.color = '#4B5563';
+
+        new Chart(document.getElementById('expansionChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Quiet Wake', 'Natural N3 Sleep', 'Carvedilol Nap', 'Carvedilol + Acoustic PTAS'],
+                datasets: [{
+                    label: 'Extracellular Volume Fraction (%)',
+                    data: [14, 23, 22, 24],
+                    backgroundColor: ['#A5B4FC', '#6366F1', '#4F46E5', '#3730A3'],
+                    borderRadius: 6,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 28, title: { display: true, text: 'ECS Volume Fraction (%)', font: { weight: 'bold' } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('pulsationChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: ['0 min', '10', '20', '30', '40', '50', '60'],
+                datasets: [{
+                    label: 'Placebo Nap',
+                    data: [1.0, 1.1, 1.0, 1.2, 1.0, 1.1, 1.0],
+                    borderColor: '#A5B4FC',
+                    backgroundColor: 'transparent',
+                    borderDash: [4, 4],
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: false
+                }, {
+                    label: 'Carvedilol Nap',
+                    data: [1.1, 1.6, 2.2, 2.6, 2.4, 2.0, 1.7],
+                    borderColor: '#E0E7FF',
+                    backgroundColor: 'rgba(224,231,255,0.2)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top', labels: { color: '#E0E7FF' } } },
+                scales: {
+                    x: { ticks: { color: '#E0E7FF' }, grid: { color: 'rgba(255,255,255,0.08)' }, title: { display: true, text: 'Time After Dose (min)', color: '#E0E7FF' } },
+                    y: { beginAtZero: true, max: 3, ticks: { color: '#E0E7FF' }, grid: { color: 'rgba(255,255,255,0.08)' }, title: { display: true, text: 'CSF Flow Signal (a.u.)', color: '#E0E7FF' } }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

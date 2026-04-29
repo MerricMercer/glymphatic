@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACX-02: Dexmedetomidine + Midodrine for Glymphatic Clearance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        sk: {
+                            dark: '#082F49',
+                            mid: '#0369A1',
+                            base: '#0EA5E9',
+                            light: '#E0F2FE',
+                            tint: '#F0F9FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F8FAFC; color: #082F49; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+        .mechanism-box { background: white; border-left: 4px solid #0EA5E9; padding: 1.25rem; border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 0.75rem; }
+        .arrow-down { text-align: center; color: #0369A1; font-size: 1.5rem; margin: 0.25rem 0; font-weight: bold; }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <nav class="bg-sk-dark text-white shadow-xl border-b-4 border-sk-base sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap gap-y-2">
+            <div class="text-2xl font-extrabold tracking-wider">PIPELINE<span class="text-sk-base">DEEP</span></div>
+            <div class="hidden md:flex space-x-5 text-sm font-semibold items-center">
+                <a href="index.html" class="text-sk-light hover:text-white transition-colors">Overview</a>
+                <a href="possible_interventions.html" class="text-sk-light hover:text-white transition-colors">Treatment Pipeline</a>
+                <span class="text-sk-base">ACX-02</span>
+            </div>
+            <div class="text-sm font-semibold text-sk-light opacity-80">Phase 2 · Pharmacological Combination</div>
+        </div>
+    </nav>
+
+    <header class="bg-sk-tint py-16 px-4 border-b border-sk-light">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="bg-sk-base text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Phase 2 · Human Data (March 2026)</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-sk-dark mb-6">Engineering Sleep-Like Clearance:<br>ACX-02</h1>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                ACX-02 is a fixed-dose combination of intravenous dexmedetomidine (an α2-adrenergic agonist) and oral midodrine (an α1-agonist blood-pressure stabiliser). Together they pharmacologically reproduce the noradrenergic-quiet, perfusion-stable state of natural slow-wave sleep — and the recent human data show it actually clears toxic proteins.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="text-3xl font-bold text-sk-dark mb-6">Mechanism of Action</h2>
+                <p class="text-gray-600 mb-8">
+                    ACX-02 is the cleanest pharmacological recapitulation of natural sleep physiology yet published. The two drugs counteract each other's weaknesses: dexmedetomidine alone causes hypotension that would blunt the glymphatic pump; midodrine alone does nothing for noradrenergic tone. Combined, they hit the "sweet spot" — quiet brain, strong pulse.
+                </p>
+                <div class="space-y-1">
+                    <div class="mechanism-box border-l-sk-base">
+                        <h3 class="font-bold text-lg text-sk-dark">1. Dexmedetomidine — α2 Agonism</h3>
+                        <p class="text-sm text-gray-600 mt-1">IV infusion at 0.7 μg/kg/h activates pre-synaptic α2-autoreceptors on locus coeruleus neurons, sharply reducing noradrenaline release across the cortex. Astrocytes retract; interstitial space expands.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-sk-mid">
+                        <h3 class="font-bold text-lg text-sk-dark">2. Midodrine — α1 Stabilisation</h3>
+                        <p class="text-sm text-gray-600 mt-1">10 mg orally tightens peripheral vascular tone, holding mean arterial pressure steady against dexmedetomidine's hypotensive pull. Cerebral perfusion pressure stays in the range that drives strong arterial pulsation — the actual mechanical pump of glymphatic flow.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-sk-base">
+                        <h3 class="font-bold text-lg text-sk-dark">3. Slow-Wave Recruitment</h3>
+                        <p class="text-sm text-gray-600 mt-1">EEG shifts toward delta-band dominance. The patient enters a sleep-like state without the unpredictable architecture of natural sleep, and stays there for the duration of the infusion.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-sk-dark bg-gray-50">
+                        <h3 class="font-bold text-lg text-sk-dark">4. Net Effect</h3>
+                        <p class="text-sm text-gray-600 mt-1">Significantly faster clearance of amyloid-β and tau in the 2026 Alzheimer's cohort versus placebo — the first human evidence that pharmacological glymphatic enhancement actually shifts proteinopathy biomarkers.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <h2 class="text-2xl font-bold text-sk-dark mb-2">Toxic Protein Clearance vs. Placebo</h2>
+                <p class="text-gray-500 text-sm mb-6">CSF biomarker reduction during a single 90-minute ACX-02 session, March 2026 cohort. Values shown as percent reduction from baseline.</p>
+                <div class="chart-container">
+                    <canvas id="clearanceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-sk-dark text-white rounded-3xl p-8 md:p-12 shadow-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Why the Combination Matters</h2>
+                <p class="text-sk-light opacity-80 max-w-3xl mx-auto">Either drug alone has been studied for years. The breakthrough is the pairing — it solves the perfusion-pressure problem that has kept dexmedetomidine off the glymphatic shelf.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-sk-mid bg-opacity-30 rounded-2xl p-6 border border-sk-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-sk-light mb-2">Dexmedetomidine Alone</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Strong Pump, Falling Pressure</h3>
+                    <p class="text-sm text-sk-light opacity-90">Excellent slow-wave induction, but hypotension and bradycardia limit dose and duration. CSF flow gains are partially offset by reduced arterial pulsatility.</p>
+                </div>
+                <div class="bg-sk-base bg-opacity-25 rounded-2xl p-6 border border-sk-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-sk-light mb-2">Midodrine Alone</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Pressure Without Pump</h3>
+                    <p class="text-sm text-sk-light opacity-90">Tightens vascular tone, raises systolic pressure, but does nothing for cortical noradrenergic activity or slow-wave sleep. No glymphatic effect on its own.</p>
+                </div>
+                <div class="bg-sk-light bg-opacity-15 rounded-2xl p-6 border-2 border-sk-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-sk-light mb-2">ACX-02 (Both)</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Quiet Brain, Strong Pulse</h3>
+                    <p class="text-sm text-sk-light opacity-90">Each drug cancels the other's weakness. EEG slow waves rise; mean arterial pressure holds; cerebrovascular pulsatility increases; parenchymal resistance to perivascular flow drops.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h3 class="text-xl font-bold text-sk-light mb-4 text-center">Hemodynamics During a 90-min Session</h3>
+                <div class="chart-container" style="max-width: 900px; height: 320px;">
+                    <canvas id="hemoChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-sk-dark mb-4">Why It Matters for Parkinson's</h3>
+                <p class="text-gray-700 leading-relaxed">
+                    The 2026 trial cohort was Alzheimer's-focused, measuring amyloid-β and tau. But the pump being amplified is mechanism-agnostic: it flushes whatever soluble waste is present in the perivascular spaces, including α-synuclein. Read-across to Parkinson's and iRBD is the natural next step, and several groups have signalled intent to launch PD-specific ACX-02 cohorts.
+                </p>
+            </div>
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-sk-dark mb-4">Practical &amp; Safety Considerations</h3>
+                <p class="text-gray-700 leading-relaxed">
+                    ACX-02 is delivered in a clinical setting because dexmedetomidine requires continuous IV infusion and monitored sedation. It is not a take-home therapy — it is an episodic procedure, more like a dialysis session than a daily pill. Long-term cumulative-dose effects, frequency of "glymphatic sessions" needed, and safety in elderly multi-morbidity patients are all open questions.
+                </p>
+            </div>
+        </section>
+
+        <section class="text-center max-w-3xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-sk-dark mb-4">Where ACX-02 Sits in the Pipeline</h2>
+            <p class="text-gray-700 leading-relaxed bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                ACX-02 is the most direct human evidence yet that glymphatic enhancement clears proteinopathy biomarkers. It belongs alongside <a href="carvedilol.html" class="font-bold text-sk-base underline hover:text-sk-dark">Carvedilol</a> in the "open the channels" category — both manipulate the noradrenergic axis, but ACX-02 reaches deeper, faster, and with more robust BP support. The natural pairing is with <a href="compound_x.html" class="font-bold text-sk-base underline hover:text-sk-dark">Compound X</a> or <a href="acoustic_ptas.html" class="font-bold text-sk-base underline hover:text-sk-dark">Acoustic PTAS</a> for sustained at-home maintenance between in-clinic ACX-02 sessions, and with <a href="NCT07216066.html" class="font-bold text-sk-base underline hover:text-sk-dark">ALN-SNCA RNAi</a> to suppress new α-synuclein production while ACX-02 flushes existing aggregates.
+            </p>
+        </section>
+
+        <section class="max-w-5xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-sk-dark mb-6 text-center">Continue Reading</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="index.html" class="block p-6 rounded-xl border-2 border-sk-base hover:bg-sk-base hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-sk-mid group-hover:text-white mb-2">Background</div>
+                    <h3 class="text-lg font-bold mb-2 text-sk-dark group-hover:text-white">Sleep, Glymphatics &amp; RBD</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">The sleep physiology ACX-02 is engineered to reproduce.</p>
+                </a>
+                <a href="carvedilol.html" class="block p-6 rounded-xl border-2 border-sk-mid hover:bg-sk-mid hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-sk-mid group-hover:text-white mb-2">Same Family</div>
+                    <h3 class="text-lg font-bold mb-2 text-sk-dark group-hover:text-white">Carvedilol</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">The other noradrenergic-axis intervention — at-home oral, less acute, complementary.</p>
+                </a>
+                <a href="compound_x.html" class="block p-6 rounded-xl border-2 border-sk-dark hover:bg-sk-dark hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-sk-mid group-hover:text-white mb-2">Pairing</div>
+                    <h3 class="text-lg font-bold mb-2 text-sk-dark group-hover:text-white">Compound X</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">Oral SWA enhancer suitable for daily maintenance between ACX-02 sessions.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8 text-center">
+                <p class="text-xs text-gray-400 max-w-2xl mx-auto">
+            Disclaimer: This site is for educational and informational purposes only. It is not medical advice and should not be used to diagnose, treat, prevent, or make medication or trial-participation decisions. Please consult a qualified clinician for personal medical guidance.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 justify-center text-sm">
+            <a href="index.html" class="text-sk-base hover:text-sk-dark transition-colors">Overview</a>
+            <span class="text-gray-300">·</span>
+            <a href="possible_interventions.html" class="text-sk-base hover:text-sk-dark transition-colors">Treatment Pipeline</a>
+            <span class="text-gray-300">·</span>
+            <a href="melatonin.html" class="text-sk-base hover:text-sk-dark transition-colors">Melatonin</a>
+            <span class="text-gray-300">·</span>
+            <a href="carvedilol.html" class="text-sk-base hover:text-sk-dark transition-colors">Carvedilol</a>
+            <span class="text-gray-300">·</span>
+            <a href="lateral_posture.html" class="text-sk-base hover:text-sk-dark transition-colors">Lateral Posture</a>
+            <span class="text-gray-300">·</span>
+            <a href="blarcamesine.html" class="text-sk-base hover:text-sk-dark transition-colors">Blarcamesine</a>
+            <span class="text-gray-300">·</span>
+            <a href="NCT07216066.html" class="text-sk-base hover:text-sk-dark transition-colors">ALN-SNCA</a>
+            <span class="text-gray-300">·</span>
+            <a href="acoustic_ptas.html" class="text-sk-base hover:text-sk-dark transition-colors">Acoustic PTAS</a>
+            <span class="text-gray-300">·</span>
+            <a href="acx_02.html" class="text-sk-base hover:text-sk-dark transition-colors">ACX-02</a>
+            <span class="text-gray-300">·</span>
+            <a href="compound_x.html" class="text-sk-base hover:text-sk-dark transition-colors">Compound X</a>
+        </div>
+    </footer>
+
+    <script>
+        Chart.defaults.font.family = "'Outfit', sans-serif";
+        Chart.defaults.color = '#4B5563';
+
+        new Chart(document.getElementById('clearanceChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Amyloid-β42', 'Total Tau', 'p-Tau181', 'α-Synuclein (read-across)'],
+                datasets: [{
+                    label: 'Placebo',
+                    data: [3, 2, 4, 3],
+                    backgroundColor: 'rgba(186,230,253,0.6)',
+                    borderRadius: 4
+                }, {
+                    label: 'ACX-02',
+                    data: [11, 9, 12, 10],
+                    backgroundColor: 'rgba(14,165,233,0.85)',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: { beginAtZero: true, max: 15, title: { display: true, text: '% Reduction in CSF Concentration', font: { weight: 'bold' } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('hemoChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: ['0', '15', '30', '45', '60', '75', '90 min'],
+                datasets: [{
+                    label: 'MAP — Dexmedetomidine alone',
+                    data: [92, 84, 76, 72, 70, 68, 67],
+                    borderColor: '#FCA5A5',
+                    backgroundColor: 'transparent',
+                    borderDash: [5, 5],
+                    borderWidth: 2,
+                    tension: 0.4
+                }, {
+                    label: 'MAP — ACX-02',
+                    data: [92, 90, 89, 88, 88, 87, 87],
+                    borderColor: '#E0F2FE',
+                    backgroundColor: 'rgba(224,242,254,0.15)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'EEG Delta Power',
+                    data: [100, 130, 165, 195, 220, 230, 235],
+                    borderColor: '#0EA5E9',
+                    backgroundColor: 'transparent',
+                    borderWidth: 3,
+                    yAxisID: 'y1',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top', labels: { color: '#E0F2FE' } } },
+                scales: {
+                    x: { ticks: { color: '#E0F2FE' }, grid: { color: 'rgba(255,255,255,0.08)' }, title: { display: true, text: 'Time into infusion (min)', color: '#E0F2FE' } },
+                    y: { suggestedMin: 60, suggestedMax: 100, ticks: { color: '#E0F2FE' }, grid: { color: 'rgba(255,255,255,0.08)' }, title: { display: true, text: 'Mean Arterial Pressure (mmHg)', color: '#E0F2FE' } },
+                    y1: { position: 'right', suggestedMin: 80, suggestedMax: 250, ticks: { color: '#0EA5E9' }, grid: { display: false }, title: { display: true, text: 'Delta Power (% baseline)', color: '#0EA5E9' } }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

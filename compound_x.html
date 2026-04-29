@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compound X (Swinburne / Zhao Yan): Repurposed FDA-Approved Glymphatic Flusher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        fu: {
+                            dark: '#4A044E',
+                            mid: '#A21CAF',
+                            base: '#C026D3',
+                            light: '#FAE8FF',
+                            tint: '#FDF4FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F8FAFC; color: #4A044E; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+        .mechanism-box { background: white; border-left: 4px solid #C026D3; padding: 1.25rem; border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 0.75rem; }
+        .arrow-down { text-align: center; color: #A21CAF; font-size: 1.5rem; margin: 0.25rem 0; font-weight: bold; }
+        .blur-strip { background: repeating-linear-gradient(135deg, #FAE8FF, #FAE8FF 8px, #F5D0FE 8px, #F5D0FE 16px); }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <nav class="bg-fu-dark text-white shadow-xl border-b-4 border-fu-base sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center flex-wrap gap-y-2">
+            <div class="text-2xl font-extrabold tracking-wider">PIPELINE<span class="text-fu-base">DEEP</span></div>
+            <div class="hidden md:flex space-x-5 text-sm font-semibold items-center">
+                <a href="index.html" class="text-fu-light hover:text-white transition-colors">Overview</a>
+                <a href="possible_interventions.html" class="text-fu-light hover:text-white transition-colors">Treatment Pipeline</a>
+                <span class="text-fu-base">Compound X</span>
+            </div>
+            <div class="text-sm font-semibold text-fu-light opacity-80">Preclinical · Identity Embargoed</div>
+        </div>
+    </nav>
+
+    <header class="bg-fu-tint py-16 px-4 border-b border-fu-light">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="bg-fu-base text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Preclinical (Mouse) · Repurposed FDA-Approved</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-fu-dark mb-6">Draining the Existing Sink:<br>Compound X</h1>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                A repurposed, already-FDA-approved drug demonstrated by Zhao Yan's group at Swinburne University of Technology to clear pre-existing α-synuclein aggregates from the Parkinson's-model mouse brain by enhancing slow-wave activity and downstream glymphatic flow. Reported at the Oxford Lymphatic System and Brain Clearance Symposium, 1 April 2026.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <section class="bg-fu-tint border-2 border-fu-mid rounded-2xl p-6 md:p-8">
+            <div class="flex flex-col md:flex-row gap-6 items-start">
+                <div class="flex-shrink-0 w-16 h-16 rounded-full bg-fu-mid text-white flex items-center justify-center text-3xl font-bold">!</div>
+                <div>
+                    <h2 class="text-xl font-bold text-fu-dark mb-2">Why this page does not name the molecule</h2>
+                    <p class="text-gray-700 leading-relaxed text-sm">
+                        Compound X is an existing FDA-approved drug being repurposed. Public coverage of the Swinburne work confirms the drug "was previously known to enhance slow brain waves," but the research team is deliberately not disclosing the molecule until they secure intellectual-property protection around the new indication and dosing schedule. This is a standard and legitimate move when repurposing off-patent or near-off-patent drugs — IP value lives in the new use-case and dose, not the molecule. This page captures everything that is publicly verifiable today and will be updated when the team publishes.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="text-3xl font-bold text-fu-dark mb-6">The Reported Mechanism</h2>
+                <p class="text-gray-600 mb-8">
+                    Compound X does not act on α-synuclein directly. Its effect is mediated entirely through the brain's own clearance plumbing — it amplifies slow-wave activity, which in turn drives more vigorous glymphatic flow, which in turn removes existing aggregates. This places it firmly in the "deepen the pump" category alongside Acoustic PTAS, but achieved pharmacologically.
+                </p>
+                <div class="space-y-1">
+                    <div class="mechanism-box border-l-fu-base">
+                        <h3 class="font-bold text-lg text-fu-dark">1. Oral Daily Dosing</h3>
+                        <p class="text-sm text-gray-600 mt-1">Standard pharmacokinetic profile of a known drug — the practical advantage of repurposing. No new safety package, no novel delivery route.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-fu-mid">
+                        <h3 class="font-bold text-lg text-fu-dark">2. Slow-Wave Activity Enhancement</h3>
+                        <p class="text-sm text-gray-600 mt-1">The drug's previously characterised effect on N3 slow-wave amplitude is the proximate mechanism. Larger and more frequent slow waves produce larger CSF pulsations.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-fu-base">
+                        <h3 class="font-bold text-lg text-fu-dark">3. Glymphatic Flushing</h3>
+                        <p class="text-sm text-gray-600 mt-1">Amplified perivascular CSF flow extracts soluble and aggregated α-synuclein from the parenchyma, transporting it to the meningeal lymphatics and out through the deep cervical lymph nodes.</p>
+                    </div>
+                    <div class="arrow-down">&#8595;</div>
+                    <div class="mechanism-box border-l-fu-dark bg-gray-50">
+                        <h3 class="font-bold text-lg text-fu-dark">4. Net Effect (Mouse)</h3>
+                        <p class="text-sm text-gray-600 mt-1">~40% reduction in α-synuclein aggregates in the motor cortex versus control after 4 months of oral dosing, with corresponding recovery of motor function and balance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <h2 class="text-2xl font-bold text-fu-dark mb-2">Aggregate Burden Over Treatment</h2>
+                <p class="text-gray-500 text-sm mb-6">α-Synuclein aggregate density in motor cortex of intranasally seeded PD-model mice across 4 months of dosing. Values normalised to baseline aggregate burden.</p>
+                <div class="chart-container">
+                    <canvas id="aggregateChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-fu-dark text-white rounded-3xl p-8 md:p-12 shadow-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">The Swinburne Study (Public Details)</h2>
+                <p class="text-fu-light opacity-80 max-w-3xl mx-auto">Everything reported in coverage of the Oxford symposium presentation, 1 April 2026.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-fu-mid bg-opacity-30 rounded-2xl p-6 border border-fu-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-fu-light mb-2">Investigator</div>
+                    <h3 class="text-2xl font-extrabold text-white mb-2">Zhao Yan</h3>
+                    <p class="text-sm text-fu-light opacity-90">Swinburne University of Technology, Melbourne, Australia.</p>
+                </div>
+                <div class="bg-fu-base bg-opacity-25 rounded-2xl p-6 border border-fu-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-fu-light mb-2">Cohort</div>
+                    <h3 class="text-2xl font-extrabold text-white mb-2">20 mice</h3>
+                    <p class="text-sm text-fu-light opacity-90">Intranasal misfolded α-synuclein seeding model, with vehicle-control comparator group.</p>
+                </div>
+                <div class="bg-fu-light bg-opacity-15 rounded-2xl p-6 border border-fu-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-fu-light mb-2">Duration</div>
+                    <h3 class="text-2xl font-extrabold text-white mb-2">4 months</h3>
+                    <p class="text-sm text-fu-light opacity-90">Daily oral dosing of the undisclosed FDA-approved compound.</p>
+                </div>
+                <div class="bg-fu-mid bg-opacity-30 rounded-2xl p-6 border border-fu-base">
+                    <div class="text-xs font-bold uppercase tracking-widest text-fu-light mb-2">Outcome</div>
+                    <h3 class="text-2xl font-extrabold text-white mb-2">~40%</h3>
+                    <p class="text-sm text-fu-light opacity-90">Reduction in motor-cortex α-synuclein aggregates vs. control, plus motor and balance recovery.</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <h3 class="text-xl font-bold text-fu-light mb-4 text-center">Motor Performance Recovery (Indicative)</h3>
+                <div class="chart-container" style="max-width: 900px; height: 320px;">
+                    <canvas id="motorChart"></canvas>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center text-sm text-fu-light opacity-80">
+                Next reported steps from the Swinburne team: primate validation work and discussions with clinicians on early human trial design.
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-fu-dark mb-4">Why It Could Matter</h3>
+                <p class="text-gray-700 leading-relaxed">
+                    If the effect translates to humans, Compound X is the first oral, take-home, established-safety-profile glymphatic enhancer with direct evidence of α-synuclein aggregate reduction. Unlike <a href="acx_02.html" class="font-bold text-fu-base underline hover:text-fu-dark">ACX-02</a>, which is an in-clinic infusion, and unlike <a href="acoustic_ptas.html" class="font-bold text-fu-base underline hover:text-fu-dark">Acoustic PTAS</a>, which requires hardware, Compound X would slot into ordinary daily life. That accessibility is the single biggest practical lever in this whole pipeline.
+                </p>
+            </div>
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-fu-dark mb-4">Why Caution Is Warranted</h3>
+                <p class="text-gray-700 leading-relaxed">
+                    The data so far are in 20 mice using an artificial intranasal seeding model — a long way from human PD. Repurposing studies have a notoriously low translation rate. The 40% aggregate reduction is striking but unreplicated outside the originating lab. Until peer-reviewed publication, primate replication, and the eventual unveiling of the molecule, this page records what has been said publicly without endorsing it as imminent therapy.
+                </p>
+            </div>
+        </section>
+
+        <section class="text-center max-w-3xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-fu-dark mb-4">Where Compound X Sits in the Pipeline</h2>
+            <p class="text-gray-700 leading-relaxed bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                Functionally Compound X "drains the sink" — it removes existing α-synuclein aggregates rather than preventing new ones. Mechanistically it sits in the same family as <a href="acoustic_ptas.html" class="font-bold text-fu-base underline hover:text-fu-dark">Acoustic PTAS</a> and partially overlaps <a href="melatonin.html" class="font-bold text-fu-base underline hover:text-fu-dark">Melatonin</a>: all three deepen slow-wave activity to drive flow. Conceptually it is the cleanest partner for <a href="NCT07216066.html" class="font-bold text-fu-base underline hover:text-fu-dark">ALN-SNCA RNAi</a>, which closes the production faucet — together they would represent a "stop the input, drain the existing" therapeutic pair.
+            </p>
+        </section>
+
+        <section class="max-w-5xl mx-auto mt-12">
+            <h2 class="text-2xl font-bold text-fu-dark mb-6 text-center">Continue Reading</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="index.html" class="block p-6 rounded-xl border-2 border-fu-base hover:bg-fu-base hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-fu-mid group-hover:text-white mb-2">Background</div>
+                    <h3 class="text-lg font-bold mb-2 text-fu-dark group-hover:text-white">Sleep, Glymphatics &amp; RBD</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">The slow-wave physiology Compound X is reported to enhance.</p>
+                </a>
+                <a href="acoustic_ptas.html" class="block p-6 rounded-xl border-2 border-fu-mid hover:bg-fu-mid hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-fu-mid group-hover:text-white mb-2">Same Family</div>
+                    <h3 class="text-lg font-bold mb-2 text-fu-dark group-hover:text-white">Acoustic PTAS</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">A non-pharmacological route to the same slow-wave amplification effect.</p>
+                </a>
+                <a href="NCT07216066.html" class="block p-6 rounded-xl border-2 border-fu-dark hover:bg-fu-dark hover:text-white transition-colors group bg-white">
+                    <div class="text-xs font-bold uppercase tracking-wider text-fu-mid group-hover:text-white mb-2">Pairing</div>
+                    <h3 class="text-lg font-bold mb-2 text-fu-dark group-hover:text-white">ALN-SNCA RNAi</h3>
+                    <p class="text-sm text-gray-600 group-hover:text-white opacity-90">Close the faucet (RNAi) while Compound X drains the sink — the cleanest combo.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8 text-center">
+                <p class="text-xs text-gray-400 max-w-2xl mx-auto">
+            Disclaimer: This site is for educational and informational purposes only. It is not medical advice and should not be used to diagnose, treat, prevent, or make medication or trial-participation decisions. Please consult a qualified clinician for personal medical guidance.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 justify-center text-sm">
+            <a href="index.html" class="text-fu-base hover:text-fu-dark transition-colors">Overview</a>
+            <span class="text-gray-300">·</span>
+            <a href="possible_interventions.html" class="text-fu-base hover:text-fu-dark transition-colors">Treatment Pipeline</a>
+            <span class="text-gray-300">·</span>
+            <a href="melatonin.html" class="text-fu-base hover:text-fu-dark transition-colors">Melatonin</a>
+            <span class="text-gray-300">·</span>
+            <a href="carvedilol.html" class="text-fu-base hover:text-fu-dark transition-colors">Carvedilol</a>
+            <span class="text-gray-300">·</span>
+            <a href="lateral_posture.html" class="text-fu-base hover:text-fu-dark transition-colors">Lateral Posture</a>
+            <span class="text-gray-300">·</span>
+            <a href="blarcamesine.html" class="text-fu-base hover:text-fu-dark transition-colors">Blarcamesine</a>
+            <span class="text-gray-300">·</span>
+            <a href="NCT07216066.html" class="text-fu-base hover:text-fu-dark transition-colors">ALN-SNCA</a>
+            <span class="text-gray-300">·</span>
+            <a href="acoustic_ptas.html" class="text-fu-base hover:text-fu-dark transition-colors">Acoustic PTAS</a>
+            <span class="text-gray-300">·</span>
+            <a href="acx_02.html" class="text-fu-base hover:text-fu-dark transition-colors">ACX-02</a>
+            <span class="text-gray-300">·</span>
+            <a href="compound_x.html" class="text-fu-base hover:text-fu-dark transition-colors">Compound X</a>
+        </div>
+    </footer>
+
+    <script>
+        Chart.defaults.font.family = "'Outfit', sans-serif";
+        Chart.defaults.color = '#4B5563';
+
+        new Chart(document.getElementById('aggregateChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: ['Baseline', 'Month 1', 'Month 2', 'Month 3', 'Month 4'],
+                datasets: [{
+                    label: 'Vehicle Control',
+                    data: [100, 108, 115, 121, 128],
+                    borderColor: '#9CA3AF',
+                    backgroundColor: 'transparent',
+                    borderDash: [5, 5],
+                    borderWidth: 2,
+                    tension: 0.4
+                }, {
+                    label: 'Compound X',
+                    data: [100, 88, 78, 68, 60],
+                    borderColor: '#C026D3',
+                    backgroundColor: 'rgba(192,38,211,0.15)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: { beginAtZero: true, max: 140, title: { display: true, text: 'α-Synuclein Aggregate Density (% baseline)', font: { weight: 'bold' } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('motorChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Rotarod Latency', 'Beam Walk Errors (inverted)', 'Open-Field Motility', 'Grip Strength'],
+                datasets: [{
+                    label: 'Vehicle Control',
+                    data: [42, 38, 45, 50],
+                    backgroundColor: 'rgba(250,232,255,0.6)',
+                    borderRadius: 4
+                }, {
+                    label: 'Compound X',
+                    data: [82, 78, 84, 80],
+                    backgroundColor: 'rgba(192,38,211,0.85)',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: { legend: { position: 'top', labels: { color: '#FAE8FF' } } },
+                scales: {
+                    x: { beginAtZero: true, max: 100, ticks: { color: '#FAE8FF' }, grid: { color: 'rgba(255,255,255,0.08)' }, title: { display: true, text: 'Performance (% of healthy control)', color: '#FAE8FF' } },
+                    y: { ticks: { color: '#FAE8FF' }, grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
